@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Regular / Book Weight (400) */
+@font-face {
+  font-family: 'ITC Avant Garde Gothic';
+  src: url('./assets/font/ITCAvantGardeStd-Bk.woff2') format('woff2'),
+       url('./assets/font/ITCAvantGardeStd-Bk.woff') format('woff'),
+       url('./assets/font/ITCAvantGardeStd-Bk.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bold Weight (700) */
+@font-face {
+  font-family: 'ITC Avant Garde Gothic';
+  src: url('./assets/font/ITCAvantGardeStd-Bold.woff2') format('woff2'),
+       url('./assets/font/ITCAvantGardeStd-Bold.woff') format('woff'),
+       url('./assets/font/ITCAvantGardeStd-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+ 
+body {
+  font-family: 'ITC Avant Garde Gothic', sans-serif;
+  background-color: #020617;
+  color: #ffffff;
+}
