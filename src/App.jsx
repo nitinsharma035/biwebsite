@@ -14,6 +14,7 @@ import ContactUs from "/src/pages/ContactUs";
 import PortfolioDetail from "./pages/PortfolioDetail";
 import SocialMediaMarketing from "./pages/SocialMediaMarketing";
 import ThankYouPage from "./pages/ThankYouPage";
+import UGCAIContent from "./pages/UGCAIContent";
 
 export default function App() {
   return (
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="thankyou" element={<ThankYouPage/>} />
         <Route path="/industries/real-estate-and-construction" element={<PortfolioDetail />} />
         <Route path="/services/social-media-marketing" element={<SocialMediaMarketing />} />
+        <Route path="/services/ugc-ai-content" element={<UGCAIContent />} />
 
       </Routes>
 

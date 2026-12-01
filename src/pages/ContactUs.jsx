@@ -1,23 +1,12 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Helmet, HelmetProvider } from "react-helmet-async";
-import { Send, ArrowLeft, ChevronDown } from "lucide-react";
+import { Send, ChevronDown, Mail, Phone, MapPin } from "lucide-react";
 
 const itcStyle = {
   fontFamily: "'ITC Avant Garde Gothic', 'ITCAvantGardeStd', sans-serif",
 };
-
-const PLATE_URL =
-  "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/e781b542-a83d-4cf2-a66a-44085485865d.jpg";
-
-const HERO_SLIDES = [
-  {
-    line1: "The Power.",
-    line2: "Introducing Ingenious Media.",
-    sub: "A creative studio built for ambitious brands. Transform your ideas into high-impact digital experiences across every screen.",
-  },
-];
 
 const SERVICES_LIST = [
   "UCG & AI Content",
@@ -33,8 +22,6 @@ const easeCinematic = [0.16, 1, 0.3, 1];
 
 export default function ContactPage() {
   const navigate = useNavigate();
-
-  const [activeSlide, setActiveSlide] = useState(0);
 
   const [formState, setFormState] = useState({
     name: "",
@@ -89,106 +76,101 @@ export default function ContactPage() {
         />
       </Helmet>
 
-      {/* Main Container - Blue-400 & White Theme */}
+      {/* Main Container */}
       <section
         style={itcStyle}
-        className="relative w-full min-h-screen lg:h-screen flex flex-col lg:flex-row overflow-hidden bg-[#0d0a08] font-avant select-none antialiased"
+        className="relative w-full min-h-screen lg:h-screen flex flex-col lg:flex-row overflow-x-hidden lg:overflow-hidden bg-[#ffffff] font-avant select-none antialiased"
       >
-        {/* Background Image & Readability Scrims */}
-        <img
-          src={PLATE_URL}
-          alt="Golden glass towers at sunset"
-          className="absolute inset-0 z-0 w-full h-full object-cover object-center pointer-events-none select-none"
-        />
-        <div
-          aria-hidden="true"
-          style={{
-            background: `
-              linear-gradient(to right, rgba(10, 15, 25, 0.82) 0%, rgba(10, 15, 25, 0.48) 40%, rgba(10, 15, 25, 0.14) 70%, transparent 100%),
-              linear-gradient(to bottom, rgba(10, 15, 25, 0.72) 0%, transparent 28%),
-              linear-gradient(to top, rgba(15, 23, 42, 0.6) 0%, transparent 55%)
-            `,
-          }}
-          className="absolute inset-0 z-[1] pointer-events-none"
-        />
-
-        {/* Left Column: Hero Pitch */}
-        <div className="relative z-10 flex-1 flex flex-col justify-between px-6 sm:px-12 lg:pl-14 xl:pl-20 lg:pr-10 pt-24 sm:pt-28 lg:pt-28 pb-10 lg:pb-12 min-h-[380px] lg:min-h-0">
+        {/* Left Column: Details + Map */}
+        <div className="relative z-10 flex-1 flex flex-col justify-between gap-5 px-5 sm:px-8 lg:px-10 xl:px-12 pt-24 sm:pt-28 lg:pt-24 pb-8 lg:pb-8 bg-white">
+          {/* Top Details Block */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: easeCinematic }}
-            className="flex items-center justify-between gap-4"
+            transition={{ duration: 0.7, ease: easeCinematic }}
+            className="w-full"
           >
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-950/60 backdrop-blur-md border border-blue-400/30">
-              <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-              <span className="text-[11px] uppercase tracking-[0.2em] text-white/90">
-                Being Ingenious Studio
-              </span>
-            </div>
+             
 
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-blue-400 hover:text-blue-300 transition-transform duration-300 hover:-translate-x-1 no-underline whitespace-nowrap"
-            >
-              <ArrowLeft size={15} />
-              <span>Back to Home</span>
-            </Link>
+            {/* 3 Contact Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+              {/* Email Card */}
+              <div className="bg-white rounded-2xl p-3.5 flex items-center gap-3 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-">
+                <div className="w-9 h-9 rounded-full bg-[#0066FF] text-white flex items-center justify-center shrink-0">
+                  <Mail size={16} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] text-slate-400 leading-tight">
+                    Email Address
+                  </p>
+                  <a
+                    href="mailto:Consulting@Gmail.Com"
+                    className="text-xs xl:text-[13px] font-medium text-slate-900 hover:text-[#0066FF] transition-colors truncate block no-underline mt-0.5"
+                  >
+                    Consulting@Gmail.Com
+                  </a>
+                </div>
+              </div>
+
+              {/* Phone Card */}
+              <div className="bg-white rounded-2xl p-3.5 flex items-center gap-3 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100">
+                <div className="w-9 h-9 rounded-full bg-[#0066FF] text-white flex items-center justify-center shrink-0">
+                  <Phone size={16} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] text-slate-400 leading-tight">
+                    Phone Number
+                  </p>
+                  <a
+                    href="tel:+11234567890"
+                    className="text-xs xl:text-[13px] font-medium text-slate-900 hover:text-[#0066FF] transition-colors truncate block no-underline mt-0.5"
+                  >
+                    +1 (123) 456-7890
+                  </a>
+                </div>
+              </div>
+
+              {/* Office Card */}
+              <div className="bg-white rounded-2xl p-3.5 flex items-center gap-3 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100">
+                <div className="w-9 h-9 rounded-full bg-[#0066FF] text-white flex items-center justify-center shrink-0">
+                  <MapPin size={16} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] text-slate-400 leading-tight">
+                    Our Office
+                  </p>
+                  <p className="text-xs xl:text-[13px] font-medium text-slate-900 truncate mt-0.5">
+                    456 Business Ave, New York
+                  </p>
+                </div>
+              </div>
+            </div>
           </motion.div>
 
-          <div className="mt-10 lg:mt-auto max-w-xl">
-            <div key={activeSlide}>
-              <div className="overflow-hidden">
-                <motion.h1
-                  initial={{ y: "105%" }}
-                  animate={{ y: "0%" }}
-                  transition={{ duration: 0.85, delay: 0.15, ease: easeCinematic }}
-                  className="text-white text-3xl sm:text-4xl xl:text-[48px] tracking-[-0.03em] leading-[1.12]"
-                >
-                  {HERO_SLIDES[activeSlide].line1}
-                </motion.h1>
-              </div>
-              <div className="overflow-hidden">
-                <motion.h2
-                  initial={{ y: "105%" }}
-                  animate={{ y: "0%" }}
-                  transition={{ duration: 0.85, delay: 0.25, ease: easeCinematic }}
-                  className="text-white text-3xl sm:text-4xl xl:text-[48px] tracking-[-0.03em] leading-[1.12]"
-                >
-                  Introducing Ingenious Media.
-                </motion.h2>
-              </div>
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.38, ease: easeCinematic }}
-                className="mt-3.5 sm:mt-4 text-slate-200 text-xs sm:text-sm xl:text-[16px] font-normal leading-relaxed max-w-lg"
-              >
-                {HERO_SLIDES[activeSlide].sub}
-              </motion.p>
-            </div>
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5, ease: easeCinematic }}
-              className="mt-6 sm:mt-7 flex flex-wrap items-center gap-6"
-            >
-              <Link
-                to="/services"
-                className="text-xs uppercase tracking-[0.2em] text-blue-400 hover:text-white transition-colors no-underline"
-              >
-                Explore Services &rarr;
-              </Link>
-            </motion.div>
-          </div>
+          {/* Bottom Map Block */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.15, ease: easeCinematic }}
+            className="w-full flex-1 min-h-[280px] lg:min-h-0 rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.04)]"
+          >
+            <iframe
+              title="Office Location Map"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              className="w-full h-full border-0"
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </motion.div>
         </div>
 
-        {/* Right Column: Flush Form Panel */}
+        {/* Right Column: Flush Form Panel (Unchanged) */}
         <motion.aside
           initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, delay: 0.2, ease: easeCinematic }}
-          className="relative z-10 w-full lg:w-[48%] xl:w-[44%] lg:h-full bg-[#FEFEFE] shadow-[-20px_0_60px_rgba(0,0,0,0.35)] flex flex-col justify-center px-6 sm:px-10 lg:px-12 xl:px-14 pt-8 pb-8 lg:pt-24 lg:pb-6 overflow-hidden"
+          className="relative z-10 w-full lg:w-[48%] xl:w-[44%] lg:h-full bg-[#efefef] flex flex-col justify-center px-6 sm:px-10 lg:px-12 xl:px-14 pt-8 pb-8 lg:pt-24 lg:pb-6 overflow-hidden"
         >
           <div className="w-full max-w-[490px] mx-auto my-auto">
             <motion.div

@@ -45,11 +45,11 @@ export default function Footer() {
             {/* Desktop Screen Image (768px and above) */}
             <source
               media="(min-width: 768px)"
-              srcSet="new-images/footer-background.png" 
+              srcSet="/new-images/footer-background.png" 
             />
             {/* Mobile Screen Image */}
             <img
-              src="new-images/footer-background-mobile.png" 
+              src="/new-images/footer-background-mobile.png" 
               alt="Creative Line Art Pattern"
               className="w-full h-full object-cover object-center select-none pointer-events-none"
             />
@@ -63,18 +63,18 @@ export default function Footer() {
             {/* Col 1: Brand Info & Partner Badges */}
             <div className="lg:col-span-4 space-y-7">
               <div className="flex items-center">
-                <img src="new-images/logo.webp" alt="Being Ingenious Logo" className="w-20 h-20 sm:w-20 sm:h-20 object-contain" />
+                <img src="/new-images/logo.webp" alt="Being Ingenious Logo" className="w-20 h-20 sm:w-20 sm:h-20 object-contain" />
               </div> 
               <p className="text-xs sm:text-sm text-[#000] font-normal leading-relaxed max-w-sm">
                 The word digital is constantly changing the way people think. with continuous advancements in digital technologies and media, it is far more important to think big about anything and everything you choose.
               </p> 
               <div className="flex items-center gap-4 pt-2">
                 <div className="w-32 h-20 rounded-xl marker:flex flex-col items-center justify-center text-center">
-                  <img src="new-images/google.webp" alt="Google Ads Certified Badge" className="w-full h-full object-contain" /> 
+                  <img src="/new-images/google.webp" alt="Google Ads Certified Badge" className="w-full h-full object-contain" /> 
                 </div>
 
                 <div className="w-32 h-20 rounded-xl flex flex-col items-center justify-center text-center ">
-                  <img src="new-images/meta.webp" alt="Meta Certified Badge" className="w-full h-full object-contain" />
+                  <img src="/new-images/meta.webp" alt="Meta Certified Badge" className="w-full h-full object-contain" />
                 </div>
               </div>
             </div> 

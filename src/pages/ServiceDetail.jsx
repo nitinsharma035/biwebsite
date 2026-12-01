@@ -359,9 +359,7 @@ export default function ServiceDetail() {
                 <span>Back to Services</span>
               </Link>
 
-              <span className="text-xs font-mono font-normal tracking-widest text-slate-400">
-                DISCIPLINE // {service.index}
-              </span>
+              
             </div>
 
             {/* Main Headline & Action Bar */}
@@ -444,9 +442,7 @@ export default function ServiceDetail() {
                   Scope & Focus Areas
                 </h2>
               </div>
-              <span className="text-xs tracking-[0.2em] uppercase text-slate-400 font-normal">
-                Click Tab To Explore Deliverables
-              </span>
+               
             </div>
 
             {/* Dynamic Tab Switcher */}

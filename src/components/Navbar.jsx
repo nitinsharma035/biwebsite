@@ -26,7 +26,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const logoImage = 'new-images/logo.png';
+  const logoImage = '/new-images/logo.png';
 
   const navLinks = [
     { name: 'Home', path: '/' },
