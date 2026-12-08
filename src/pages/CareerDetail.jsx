@@ -227,14 +227,14 @@ export default function CareerDetail() {
         style={itcStyle}
         className="w-full bg-[#FAFBFD] text-slate-900 flex flex-col min-h-screen select-none overflow-x-hidden relative font-avant pt-20 sm:pt-24 md:pt-14"
       >
-        {/* Ambient Gradient Glow */}
+        
         <div className="absolute top-0 left-1/3 -translate-x-1/2 w-[550px] h-[550px] bg-gradient-to-tr from-[#0A95DC]/10 via-[#830FBC]/10 to-transparent blur-[140px] pointer-events-none rounded-full" />
         <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:28px_28px] opacity-35 pointer-events-none" />
 
-        {/* ================= 1. HEADER ================= */}
+        
         <header className="relative w-full py-14 sm:py-18 md:py-20 px-6 sm:px-12 md:px-20 bg-white border-b border-slate-200/70">
           <div className="max-w-7xl mx-auto space-y-6">
-            {/* Back Navigation & Share */}
+            
             <div className="flex items-center justify-between">
               <Link
                 to="/career"
@@ -290,7 +290,7 @@ export default function CareerDetail() {
           </div>
         </header>
 
-        {/* ================= 2. HERO IMAGE (FULL SECTION WIDTH) ================= */}
+        
         <section className="relative w-full px-6 sm:px-12 md:px-20 pt-10 sm:pt-14 z-20">
           <div className="max-w-7xl mx-auto">
             <div className="relative w-full h-[260px] sm:h-[360px] md:h-[420px] rounded-[2rem] overflow-hidden bg-slate-900 border-[5px] border-white shadow-[0_20px_50px_rgba(0,0,0,0.05)]">
@@ -304,13 +304,13 @@ export default function CareerDetail() {
           </div>
         </section>
 
-        {/* ================= 3. ROLE DETAILS (LEFT 7 COLS) + APPLICATION FORM (RIGHT 5 COLS) ================= */}
+        
         <section
           ref={formRef}
           className="relative w-full py-14 sm:py-20 px-6 sm:px-12 md:px-20"
         >
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left Side: Position Scope, Responsibilities & Requirements */}
+            
             <div className="lg:col-span-7 space-y-10">
               <div className="space-y-4">
                 <span className="text-xs font-normal tracking-[0.25em] text-[#0A95DC] uppercase block">
@@ -360,7 +360,7 @@ export default function CareerDetail() {
               </div>
             </div>
 
-            {/* Right Side: Direct Intake Application Form */}
+            
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               <div className="rounded-[2.2rem] bg-white border border-slate-200/80 p-7 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.03)] space-y-6">
                 <div className="space-y-1.5">
