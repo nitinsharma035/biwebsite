@@ -23,7 +23,7 @@ export default function ThankYouPage() {
         style={itcStyle}
         className="relative w-full h-screen flex items-center justify-center bg-[#0d0a08] font-avant select-none antialiased overflow-hidden px-6"
       >
-        {/* Background Image & Scrim */}
+        
         <img
           src={PLATE_URL}
           alt="Golden glass towers at sunset"
@@ -37,7 +37,7 @@ export default function ThankYouPage() {
           className="absolute inset-0 z-[1] pointer-events-none"
         />
 
-        {/* Thank You Card */}
+        
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

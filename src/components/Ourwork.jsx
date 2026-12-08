@@ -88,8 +88,6 @@ function WorkCard({ item, index, total }) {
   const cardRef = useRef(null);
   const mediaBoxRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
-
-  // Scroll entrance animation
   const { scrollYProgress } = useScroll({
     target: cardRef,
     offset: ['start end', 'center center'],
@@ -104,8 +102,6 @@ function WorkCard({ item, index, total }) {
   const cardY = useTransform(smoothProgress, [0, 1], [70, 0]);
   const cardScale = useTransform(smoothProgress, [0, 1], [0.95, 1]);
   const cardOpacity = useTransform(smoothProgress, [0, 0.25, 1], [0.25, 0.9, 1]);
-
-  // Mouse parallax & floating cursor tracking
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const cursorX = useMotionValue(0);
@@ -162,7 +158,7 @@ function WorkCard({ item, index, total }) {
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
         
-        {/* ================= LEFT: COMPACT IMAGE CARD ================= */}
+        
         <div
           ref={mediaBoxRef}
           onMouseMove={handleMouseMove}
@@ -176,7 +172,7 @@ function WorkCard({ item, index, total }) {
             className="block group no-underline focus:outline-none focus-visible:ring-4 focus-visible:ring-[#38bdf8] rounded-2xl sm:rounded-[28px]"
           >
             <div className="relative w-full rounded-2xl sm:rounded-[28px] overflow-hidden h-[32vh] sm:h-[42vh] md:h-[46vh] xl:h-[50vh] border border-slate-200/80 shadow-sm transition-all duration-500">
-              {/* Parallax Media Wrapper */}
+              
               <motion.div
                 style={{
                   x: imageX,
@@ -206,7 +202,7 @@ function WorkCard({ item, index, total }) {
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/15 to-slate-950/20 pointer-events-none transition-opacity duration-500" />
               <div className="absolute -top-28 -right-28 w-80 h-80 bg-[#38bdf8]/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
-              {/* Floating Magnetic Cursor Badge */}
+              
               <motion.div
                 style={{
                   x: smoothCursorX,
@@ -223,7 +219,7 @@ function WorkCard({ item, index, total }) {
                 <LuArrowUpRight className="text-sm stroke-[2.5]" />
               </motion.div>
 
-              {/* Top Index Pill inside Image */}
+              
               <div className="relative z-10 w-full h-full p-4 sm:p-6 md:p-8 flex flex-col justify-between pointer-events-none font-avant">
                 <div className="flex items-start justify-between">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/45 backdrop-blur-md border border-white/15 text-white text-xs sm:text-sm font-medium tracking-widest">
@@ -237,9 +233,9 @@ function WorkCard({ item, index, total }) {
           </Link>
         </div>
 
-        {/* ================= RIGHT: CATEGORY TEXT & DETAILS ================= */}
+        
         <div className="lg:col-span-5 flex flex-col justify-center space-y-4 sm:space-y-5 font-avant">
-          {/* Category Subtitle */}
+          
           <div className="inline-flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#0d6efd]" />
             <span className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#0d6efd]">
@@ -247,17 +243,17 @@ function WorkCard({ item, index, total }) {
             </span>
           </div>
 
-          {/* Category Heading */}
+          
           <h3 className="text-2xl sm:text-3xl md:text-4xl font-normal text-slate-900 tracking-tight leading-[1.15]">
             {item.title}
           </h3>
 
-          {/* Category Description */}
+          
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
             {item.description}
           </p>
 
-          {/* Service Tags */}
+          
           <div className="flex flex-wrap gap-2 pt-1">
             {tagList.map((tag, idx) => (
               <span
@@ -269,7 +265,7 @@ function WorkCard({ item, index, total }) {
             ))}
           </div>
 
-          {/* Action Link */}
+          
           <div className="pt-2 sm:pt-3">
             <Link
               to={item.url || `/industries/${item.slug}`}

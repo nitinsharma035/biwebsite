@@ -1,8 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'framer-motion';
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-
-// 1. Separate Image URLs for Badges / Logos
 const LOGOS = {
   msme: 'new-images/msme.png',
   dpiit: 'new-images/dpiit.png',
@@ -12,8 +10,6 @@ const LOGOS = {
   metaPlanning: 'new-images/meta-planning.png',
   metaDigital: 'new-images/meta-digital.png',
 };
-
-// 2. Separate Background Images for Each Card
 const CARD_BACKGROUNDS = {
   journey: 'new-images/about-sectionbg.png',
   trust: 'new-images/about-sectionbg.png',
@@ -56,8 +52,6 @@ const SECTORS = [
 
 export default function AboutSection() {
   const containerRef = useRef(null);
-
-  // Card States
   const [journeyStep, setJourneyStep] = useState(0);
   const [activeTrust, setActiveTrust] = useState(0);
   const [activeBadge, setActiveBadge] = useState(0);
@@ -70,8 +64,6 @@ export default function AboutSection() {
 
     return () => clearInterval(journeyTimer);
   }, [journeyStep]);
-
-  // Auto-change Card 3 (Certificates) every 3 seconds
   useEffect(() => {
     const badgeTimer = setInterval(() => {
       setActiveBadge((prev) => (prev + 1) % BADGES.length);
@@ -79,8 +71,6 @@ export default function AboutSection() {
 
     return () => clearInterval(badgeTimer);
   }, [activeBadge]);
-
-  // Framer Motion Scroll & Spring Setup
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
@@ -113,10 +103,10 @@ export default function AboutSection() {
       style={{ fontFamily: "'ITC Avant Garde Gothic', sans-serif" }}
       className="relative h-[450vh] bg-[#fafbfc] font-avant selection:bg-blue-100"
     >
-      {/* Sticky Viewport: using 100dvh to prevent mobile browser address-bar cutoff */}
+      
       <div className="sticky top-0 h-[100dvh] w-full flex flex-col justify-start md:justify-between pt-3 pb-2 md:py-8 overflow-hidden">
 
-        {/* Mobile SVG Curve */}
+        
         <div className="absolute inset-0 w-full h-full pointer-events-none z-10 block md:hidden">
           <svg viewBox="0 0 420 800" fill="none" className="w-full h-full">
             <defs>
@@ -138,7 +128,7 @@ export default function AboutSection() {
           </svg>
         </div>
 
-        {/* Desktop SVG Curve */}
+        
         <div className="absolute inset-0 w-full h-full pointer-events-none z-10 hidden md:block">
           <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none" className="w-full h-full">
             <defs>
@@ -160,7 +150,7 @@ export default function AboutSection() {
           </svg>
         </div>
 
-        {/* Section Header: scaled for mobile height */}
+        
         <div className="relative z-30 max-w-4xl px-4 sm:px-12 md:px-20 font-avant shrink-0">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#0d6efd] text-[10px] sm:text-xs font-semibold tracking-wider uppercase mb-1 md:mb-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] animate-pulse" />
@@ -172,18 +162,18 @@ export default function AboutSection() {
           </h2>
         </div>
 
-        {/* Horizontal Track Container */}
+        
         <div className="relative z-20 w-screen overflow-visible my-auto flex-1 flex items-center">
           <motion.div
             style={{ x: slidesX }}
             className="flex flex-nowrap will-change-transform w-full"
           >
 
-            {/* ================= CARD 1: JOURNEY ================= */}
+            
             <div className="w-screen shrink-0 px-3 sm:px-10 md:px-20 flex items-center justify-center font-avant">
               <div className="w-full max-w-7xl max-h-[76dvh] md:max-h-none overflow-y-auto md:overflow-visible grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-stretch bg-[#b0d4ef] p-3 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl shadow-sm">
 
-                {/* Visual Half */}
+                
                 <div
                   onPointerMove={handlePointerMove}
                   className="lg:col-span-6 h-[190px] sm:h-[260px] md:min-h-[360px] rounded-xl sm:rounded-2xl p-3 sm:p-5 md:p-6 relative overflow-hidden flex flex-col justify-between text-white select-none shadow-inner bg-cover bg-center bg-no-repeat"
@@ -252,7 +242,7 @@ export default function AboutSection() {
                   </div>
                 </div>
 
-                {/* Content Half */}
+                
                 <div className="lg:col-span-6 bg-white p-4 sm:p-6 md:p-10 rounded-xl sm:rounded-2xl flex flex-col justify-center shadow-[0_5px_0_rgba(118,169,205,0.2)]">
                   <div className="text-[10px] sm:text-xs font-extrabold tracking-wider text-[#0577b8] uppercase mb-1 md:mb-2">
                     01 / Founded in 2019
@@ -281,11 +271,11 @@ export default function AboutSection() {
               </div>
             </div>
 
-            {/* ================= CARD 2: TRUST / CREDENTIALS ================= */}
+            
             <div className="w-screen shrink-0 px-3 sm:px-10 md:px-20 flex items-center justify-center font-avant">
               <div className="w-full max-w-7xl max-h-[76dvh] md:max-h-none overflow-y-auto md:overflow-visible grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-stretch bg-[#b0d4ef] p-3 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl shadow-sm">
 
-                {/* Visual Half */}
+                
                 <div
                   onPointerMove={handlePointerMove}
                   className="lg:col-span-6 h-[190px] sm:h-[260px] md:min-h-[360px] rounded-xl sm:rounded-2xl p-3 sm:p-5 md:p-6 relative overflow-hidden flex flex-col justify-between text-white shadow-inner bg-cover bg-center bg-no-repeat"
@@ -299,7 +289,7 @@ export default function AboutSection() {
                   </div>
 
                   <div className="relative w-full h-32 sm:h-44 md:h-52 my-auto z-10">
-                    {/* Badge 1: MSME */}
+                    
                     <button
                       type="button"
                       onClick={() => setActiveTrust(0)}
@@ -316,7 +306,7 @@ export default function AboutSection() {
                       />
                     </button>
 
-                    {/* Badge 2: DPIIT */}
+                    
                     <button
                       type="button"
                       onClick={() => setActiveTrust(1)}
@@ -339,7 +329,7 @@ export default function AboutSection() {
                   </div>
                 </div>
 
-                {/* Content Half */}
+                
                 <div className="lg:col-span-6 bg-white p-4 sm:p-6 md:p-10 rounded-xl sm:rounded-2xl flex flex-col justify-center shadow-[0_5px_0_rgba(118,169,205,0.2)]">
                   <div className="text-[10px] sm:text-xs font-extrabold tracking-wider text-[#0577b8] uppercase mb-1 md:mb-2">
                     02 / Registered & recognised
@@ -370,11 +360,11 @@ export default function AboutSection() {
               </div>
             </div>
 
-            {/* ================= CARD 3: CERTIFIED WORKFORCE ================= */}
+            
             <div className="w-screen shrink-0 px-3 sm:px-10 md:px-20 flex items-center justify-center font-avant">
               <div className="w-full max-w-7xl max-h-[76dvh] md:max-h-none overflow-y-auto md:overflow-visible grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-stretch bg-[#b0d4ef] p-3 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl shadow-sm">
 
-                {/* Visual Half */}
+                
                 <div
                   onPointerMove={handlePointerMove}
                   className="lg:col-span-6 h-[190px] sm:h-[260px] md:min-h-[360px] rounded-xl sm:rounded-2xl p-3 sm:p-5 md:p-6 relative overflow-hidden flex flex-col justify-between text-white shadow-inner bg-cover bg-center bg-no-repeat"
@@ -387,7 +377,7 @@ export default function AboutSection() {
                     <span>03 / 04</span>
                   </div>
 
-                  {/* Central Disc Carousel */}
+                  
                   <div className="relative flex items-center justify-center my-auto z-10">
                     <button
                       type="button"
@@ -432,7 +422,7 @@ export default function AboutSection() {
                     </button>
                   </div>
 
-                  {/* Dots Navigation */}
+                  
                   <div className="flex justify-center gap-1.5 sm:gap-2 z-10">
                     {BADGES.map((b, idx) => (
                       <button
@@ -448,7 +438,7 @@ export default function AboutSection() {
                   </div>
                 </div>
 
-                {/* Content Half */}
+                
                 <div className="lg:col-span-6 bg-white p-4 sm:p-6 md:p-10 rounded-xl sm:rounded-2xl flex flex-col justify-center shadow-[0_5px_0_rgba(118,169,205,0.2)]">
                   <div className="text-[10px] sm:text-xs font-extrabold tracking-wider text-[#0577b8] uppercase mb-1 md:mb-2">
                     03 / Certified workforce
@@ -477,11 +467,11 @@ export default function AboutSection() {
               </div>
             </div>
 
-            {/* ================= CARD 4: PARTNERSHIPS / CLIENTS ================= */}
+            
             <div className="w-screen shrink-0 px-3 sm:px-10 md:px-20 flex items-center justify-center font-avant">
               <div className="w-full max-w-7xl max-h-[76dvh] md:max-h-none overflow-y-auto md:overflow-visible grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-stretch bg-[#b0d4ef] p-3 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl shadow-sm">
 
-                {/* Visual Half */}
+                
                 <div
                   onPointerMove={handlePointerMove}
                   className="lg:col-span-6 h-[190px] sm:h-[260px] md:min-h-[360px] rounded-xl sm:rounded-2xl p-3 sm:p-5 md:p-6 relative overflow-hidden flex flex-col justify-between text-white shadow-inner bg-cover bg-center bg-no-repeat"
@@ -504,7 +494,7 @@ export default function AboutSection() {
                   </div>
                 </div>
 
-                {/* Content Half */}
+                
                 <div className="lg:col-span-6 bg-white p-4 sm:p-6 md:p-10 rounded-xl sm:rounded-2xl flex flex-col justify-center shadow-[0_5px_0_rgba(118,169,205,0.2)]">
                   <div className="text-[10px] sm:text-xs font-extrabold tracking-wider text-[#0577b8] uppercase mb-1 md:mb-2">
                     04 / Relationships that last

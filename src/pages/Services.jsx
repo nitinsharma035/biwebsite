@@ -108,7 +108,7 @@ export default function Services() {
         style={itcFontFamily}
         className="w-full min-h-screen bg-[#FAFBFD] text-slate-900 font-avant selection:bg-[#830FBC]/20 overflow-x-hidden pt-20 sm:pt-24 md:pt-14"
       >
-        {/* Hero Section */}
+        
         <section className="relative w-full min-h-[45vh] sm:min-h-[55vh] md:min-h-[65vh] py-16 sm:py-24 md:py-28 px-6 sm:px-12 md:px-20 border-b border-slate-200/70 bg-white overflow-hidden flex items-center justify-center">
           <motion.div
             animate={{
@@ -197,7 +197,7 @@ export default function Services() {
           </div>
         </section>
 
-        {/* Services Grid Section (2 Cards per Row, Left Video + Right Content) */}
+        
         <section className="relative w-full py-20 sm:py-28 px-6 sm:px-12 md:px-20">
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
@@ -220,15 +220,15 @@ export default function Services() {
                       ease: [0.16, 1, 0.3, 1],
                     }}
                   >
-                    {/* Full Card Clickable Link */}
+                    
                     <Link
                       to={`/services/${item.slug}`}
                       className="group relative block h-full rounded-[2rem] p-[2px] transition-all duration-500 hover:-translate-y-2 overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_45px_rgba(10,149,220,0.15)] no-underline focus:outline-none"
                     >
-                      {/* Default Border */}
+                      
                       <div className="absolute inset-0 rounded-[2rem] border border-slate-200 group-hover:opacity-0 transition-opacity duration-300 pointer-events-none" />
 
-                      {/* Animated Gradient Border on Hover */}
+                      
                       <div
                         className="absolute -inset-[150%] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none animate-[spin_3.5s_linear_infinite]"
                         style={{
@@ -236,10 +236,10 @@ export default function Services() {
                         }}
                       />
 
-                      {/* Card Inner Container: Left Video + Right Content */}
+                      
                       <div className="relative z-10 w-full h-full rounded-[calc(2rem-2px)] bg-white p-5 sm:p-6 flex flex-col sm:flex-row items-stretch gap-5 sm:gap-6">
                         
-                        {/* Left Side: Video */}
+                        
                         <div className="relative w-full sm:w-[45%] aspect-[16/10] sm:aspect-auto sm:min-h-[240px] rounded-[1.4rem] overflow-hidden bg-slate-100 border border-slate-100 shrink-0">
                           <video
                             src={`/${item.video}`}
@@ -252,23 +252,23 @@ export default function Services() {
                           <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                         </div>
 
-                        {/* Right Side: Icon/ID, Title, Description & Button */}
+                        
                         <div className="flex-1 flex flex-col justify-between py-1">
                           <div>
                              
 
-                            {/* Title */}
+                            
                             <h3 className="text-xl sm:text-2xl font-bold text-[#003142] tracking-normal mb-2.5 group-hover:text-[#0A95DC] transition-colors duration-300">
                               {item.title}
                             </h3>
 
-                            {/* Description */}
+                            
                             <p className="text-slate-500 text-xs sm:text-sm font-normal leading-relaxed line-clamp-3 mb-5">
                               {item.description}
                             </p>
                           </div>
 
-                          {/* Bottom CTA Button */}
+                          
                           <div className="pt-2">
                             <span
                               className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase border border-slate-200 bg-slate-50 text-[#003142] group-hover:bg-[#003142] group-hover:text-white group-hover:border-[#003142] transition-all duration-300"

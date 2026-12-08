@@ -143,8 +143,6 @@ function HorizontalPinnedTrack({ title, subtitle, items, itemWidthClass, aspectC
     damping: 26,
     restDelta: 0.001
   });
-
-  // 0 se -maxDistance: Sirf aur sirf Right-to-Left slide
   const x = useTransform(smoothProgress, [0, 1], [0, -maxDistance]);
 
   return (
@@ -154,13 +152,13 @@ function HorizontalPinnedTrack({ title, subtitle, items, itemWidthClass, aspectC
     > 
       <div className="relative sm:sticky sm:top-0 w-full h-auto sm:h-screen flex flex-col justify-center overflow-hidden pt-2 sm:pt-[40px] pb-2 sm:pb-6">
         
-        {/* Header Bar */}
+        
         <div className="w-full max-w-7xl mx-auto px-6 sm:px-12 flex items-center justify-between text-xs capitalize tracking-[0.25em] text-[#0A95DC] mb-3 sm:mb-6 shrink-0">
           <span>{subtitle}</span>
           <span className="text-slate-400 font-sans tracking-normal lowercase">{title}</span>
         </div>
 
-        {/* Right-To-Left Moving Stream */}
+        
         <div className="relative w-full flex items-center overflow-hidden py-1">
           <motion.div
             ref={trackRef}
@@ -239,7 +237,7 @@ export default function PortfolioDetail() {
           </div>
         </section>
 
-        {/* 1. Images: Aspect 4/5 */}
+        
         <HorizontalPinnedTrack
           title="Creative"
           subtitle="01 // IMAGES"
@@ -250,7 +248,7 @@ export default function PortfolioDetail() {
           isReel={false}
         />
 
-        {/* 2. Reels: Aspect 9/16 */}
+        
         <HorizontalPinnedTrack
           title="Social Stories"
           subtitle="02 // REELS"
@@ -261,7 +259,7 @@ export default function PortfolioDetail() {
           isReel={true}
         />
 
-        {/* 3. Videos: Aspect 16/9 */}
+        
         <HorizontalPinnedTrack
           title="Film & Motion"
           subtitle="03 // VIDEOS"

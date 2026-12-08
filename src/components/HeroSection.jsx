@@ -24,22 +24,15 @@ const wordVariants = {
 export default function HeroSection() {
   const containerRef = useRef(null);
   const centerCutoutImage = '/images/new-logo.png';
-
-  // ================= SCROLL TRACKING WITH SMOOTH SPRING =================
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   });
-
-  // Stiffness kam ki hai taaki movement thodi heavy aur slow feel ho
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 55,
     damping: 26,
     restDelta: 0.001,
   });
-
-  // ================= SLOWED TRANSFORMS + HOLD ZONE (0.78 -> 1.0) =================
-  // 1. Mask fade-in aur multi-step slow zoom (end me aate-aate bahut slow settle hoga)
   const maskOpacity = useTransform(smoothProgress, [0.03, 0.18], [0, 1], { clamp: true });
   const imageCutoutScale = useTransform(
     smoothProgress,
@@ -47,11 +40,7 @@ export default function HeroSection() {
     [32, 10, 2.5, 1],
     { clamp: true }
   );
-
-  // 2. Center logo image dheere-dheere fade-in hogi
   const imageOpacity = useTransform(smoothProgress, [0.48, 0.68], [0, 1], { clamp: true });
-
-  // 3. Text 0.78 par completely settle ho jayega; 0.78 se 1.0 tak section stuck/hold rahega
   const textOpacity = useTransform(smoothProgress, [0.62, 0.78], [0, 1], { clamp: true });
   const textBlur = useTransform(smoothProgress, [0.62, 0.78], ['blur(12px)', 'blur(0px)'], { clamp: true });
   const textScale = useTransform(smoothProgress, [0.62, 0.78], [0.92, 1], { clamp: true });
@@ -62,13 +51,12 @@ export default function HeroSection() {
     <div
       ref={containerRef}
       style={{ fontFamily: "'ITC Avant Garde Gothic', sans-serif" }}
-      // Height 250vh -> 400vh ki hai taaki animation slow chale aur end me hold time mile
       className="relative h-[400vh] bg-[#fafbfc] font-avant overflow-x-clip"
     >
-      {/* Sticky Fullscreen Viewport */}
+      
       <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden font-avant">
         
-        {/* ================= 1. BACKGROUND VIDEO ================= */}
+        
         <div className="absolute inset-0 w-full h-full bg-slate-950 z-0">
           <video
             autoPlay
@@ -81,7 +69,7 @@ export default function HeroSection() {
           </video>
         </div>
 
-        {/* ================= 2. KNOCKOUT MASK ================= */}
+        
         <motion.div
           style={{
             opacity: maskOpacity,
@@ -99,7 +87,7 @@ export default function HeroSection() {
                     transformOrigin: '50% 50%',
                   }}
                 >
-                  {/* Desktop Cutout */}
+                  
                   <g className="hidden md:block">
                     <rect
                       x="50%"
@@ -112,7 +100,7 @@ export default function HeroSection() {
                     />
                   </g>
 
-                  {/* Mobile Cutout */}
+                  
                   <g className="block md:hidden">
                     <rect
                       x="50%"
@@ -137,7 +125,7 @@ export default function HeroSection() {
           </svg>
         </motion.div>
 
-        {/* ================= 3. CENTER IMAGE LAYER ================= */}
+        
         <div className="absolute inset-0 z-15 pointer-events-none flex items-center justify-center">
           <motion.div
             style={{
@@ -155,7 +143,7 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* ================= 4. TYPOGRAPHY OVERLAY ================= */}
+        
         <motion.div
           style={{
             opacity: textOpacity,
@@ -167,10 +155,10 @@ export default function HeroSection() {
           }}
           className="absolute inset-0 z-20 flex flex-col justify-between pt-20 sm:pt-24 md:pt-32 pb-8 sm:pb-12 md:pb-16 px-6 sm:px-10 md:px-16 max-w-7xl mx-auto will-change-transform font-avant pointer-events-none"
         >
-          {/* Typography Content Wrapper */}
+          
           <div className="w-full flex-1 flex flex-col justify-center gap-16 sm:gap-4 md:gap-0 md:justify-center md:grid md:grid-cols-2 items-center pointer-events-auto my-auto font-avant">
             
-            {/* Top Text (Mobile: above logo | Desktop: Left side) */}
+            
             <div className="text-center md:text-left font-avant -mb-1 sm:mb-0">
               <motion.span
                 custom={2}
@@ -192,10 +180,10 @@ export default function HeroSection() {
               </motion.h1>
             </div>
 
-            {/* Mobile Spacer */}
+            
             <div className="h-[270px] sm:h-[300px] w-full block md:hidden pointer-events-none" />
 
-            {/* Bottom Text (Mobile: below logo | Desktop: Right side) */}
+            
             <div className="text-center md:text-right font-avant -mt-1 sm:mt-0">
               <motion.span
                 custom={4}

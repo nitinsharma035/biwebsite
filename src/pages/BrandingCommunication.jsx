@@ -284,7 +284,7 @@ export default function ServiceDetail() {
         style={itcStyle}
         className="w-full min-h-screen bg-[#f4f7ff] text-slate-900 overflow-x-hidden pt-20 sm:pt-24"
       >
-        {/* ================= 1. HERO SECTION ================= */}
+        
         <section className="relative w-full pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-10 bg-gradient-to-b from-[#F4F7FF] via-white to-[#FAFBFD]">
           <div className="max-w-5xl mx-auto text-center space-y-5">
             <span className="inline-block text-[11px] font-semibold tracking-[0.22em] uppercase text-[#5B4FE9]">
@@ -310,7 +310,7 @@ export default function ServiceDetail() {
             </div>
           </div>
 
-          {/* ================= 2. 4-STEP BRANDING WORKFLOW & DELIVERABLES ================= */}
+          
           <div className="max-w-7xl mx-auto mt-12 sm:mt-16">
             <div className="bg-white rounded-[2rem] p-6 sm:p-10 shadow-[0_20px_60px_rgba(15,23,42,0.06)] border border-slate-100 space-y-8">
               <div className="text-center max-w-2xl mx-auto space-y-1.5">
@@ -369,7 +369,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 3. STATS BAR ================= */}
+        
         <section className="w-full py-10 sm:py-14 px-4 sm:px-6 lg:px-10 bg-white border-y border-slate-100">
           <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {service.stats.map((stat, idx) => (
@@ -385,7 +385,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 4. TWO CORE SOLUTIONS ================= */}
+        
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC]">
           <div className="max-w-7xl mx-auto space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -444,7 +444,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 5. COMPARISON TABLE ================= */}
+        
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-white">
           <div className="max-w-6xl mx-auto space-y-10">
             <div className="text-center space-y-2">
@@ -521,7 +521,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 6. INDUSTRIES / BUILT FOR BRANDS ================= */}
+        
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC]">
           <div className="max-w-7xl mx-auto space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -566,7 +566,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 7. FREQUENTLY ADDRESSED INQUIRIES ================= */}
+        
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-white">
           <div className="max-w-5xl mx-auto space-y-10">
             <div className="text-center space-y-2">
@@ -628,13 +628,13 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 8. SPLIT 2-COLUMN QUOTE SECTION (BELOW FAQ, LIGHT THEME) ================= */}
+        
         <section
           id="quote-form"
           className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC] border-t border-slate-100"
         >
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* LEFT COLUMN: PREMIUM BRAND SYSTEM PREVIEW */}
+            
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-3">
                 <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-[#5B4FE9]">
@@ -648,7 +648,7 @@ export default function ServiceDetail() {
                 </p>
               </div>
 
-              {/* 3 Deliverable Highlights */}
+              
               <div className="space-y-3.5 pt-1">
                 {service.formOptions.highlights.map((item, idx) => (
                   <div
@@ -671,7 +671,7 @@ export default function ServiceDetail() {
               </div>
             </div>
 
-            {/* RIGHT COLUMN: QUOTE FORM */}
+            
             <div className="lg:col-span-7">
               <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
                 <div className="mb-6">

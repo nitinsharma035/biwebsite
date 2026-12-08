@@ -24,8 +24,6 @@ const R = Math.PI / 180;
 const NX = 400, NY = 24, D = 400, D0 = 205, D1 = 400; // nail position, board size, rope drop range
 const TD0 = 0.35, TD = 0.75, SW = 2, FL = 0.35;        // drop delay, drop time, swing-before-hit, flight time
 const TS = TD0 + TD, TH = TS + SW, TL = TH - FL;       // swing start, hit time, launch time
-
-// dart image measurements: tip point (px in dart.webp) + original axis angle
 const DA = { w: 700, tx: 0, ty: 457, ang: 151.4, len: 802 };
 const LD = 310;
 const S = LD / DA.len;
@@ -64,8 +62,6 @@ function DartBoard({ className = "", style }) {
     currentDragAngle: 0,
   });
   const set = (k) => (e) => (refs.current[k] = e);
-
-  // Click/Hold start (Mouse + Touch dono ke liye)
   const startDrag = (clientX) => {
     stateRef.current.isDragging = true;
     stateRef.current.dragStartX = clientX;
@@ -99,16 +95,9 @@ function DartBoard({ className = "", style }) {
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(el.root);
-
-    // Drag move handler
     const updateDrag = (clientX) => {
       if (!stateRef.current.isDragging) return;
       const deltaX = clientX - stateRef.current.dragStartX;
-
-      // Pendulum pivot top par hai:
-      // Board ko LEFT le jane ke liye positive angle (+th -> x = -d*sin(th) < 0)
-      // Board ko RIGHT le jane ke liye negative angle (-th -> x = -d*sin(th) > 0)
-      // Isliye mouse left (deltaX < 0) par angle positive, mouse right (deltaX > 0) par angle negative
       const maxAngle = 28 * R;
       const sensitivity = 0.0038;
       const rawAngle = stateRef.current.dragStartAngle - deltaX * sensitivity;
@@ -119,8 +108,6 @@ function DartBoard({ className = "", style }) {
     const onTouchMove = (e) => {
       if (e.touches?.length) updateDrag(e.touches[0].clientX);
     };
-
-    // Release handler -> damped pendulum swing
     const endDrag = () => {
       if (!stateRef.current.isDragging) return;
       stateRef.current.isDragging = false;
@@ -145,16 +132,12 @@ function DartBoard({ className = "", style }) {
     window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("touchend", endDrag);
     window.addEventListener("touchcancel", endDrag);
-
-    // rope length (board drop + bounce when the rope pulls tight)
     const dOf = (t) => {
       if (t < TD0) return D0;
       if (t < TS) { const p = (t - TD0) / TD; return D0 + (D1 - D0) * p * p; }
       const u = t - TS;
       return D1 + 22 * Math.exp(-6 * u) * Math.sin(15 * u);
     };
-
-    // swing angle (initial swing + dart hit wobble + click-drag pendulum motion)
     const thOf = (t, dt) => {
       const u = t - TS;
       let th = 0;
@@ -185,8 +168,6 @@ function DartBoard({ className = "", style }) {
 
       return th;
     };
-
-    // local board point -> scene coordinates
     const bp = (lx, ly, th, d) => [
       NX + lx * Math.cos(th) - (d + ly) * Math.sin(th),
       NY + lx * Math.sin(th) + (d + ly) * Math.cos(th),
@@ -517,6 +498,15 @@ export default function About() {
   const ctaRef = useRef(null);
   const isCtaInView = useInView(ctaRef, { once: true, amount: 0.25 });
   const [currentAboutImg, setCurrentAboutImg] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth >= 768 : true
+  );
+
+  useEffect(() => {
+    const handleResize = () => setIsDesktop(window.innerWidth >= 768);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -551,7 +541,6 @@ export default function About() {
         style={itcFontFamily}
         className="w-full min-h-screen bg-[#FAFBFD] text-black overflow-x-hidden font-avant selection:bg-[#830FBC]/20 selection:text-black"
       >
-        {/* ================= 1. HERO SECTION ================= */}
         <section className="w-full pt-[104px] sm:pt-[124px] pb-14 sm:pb-20 bg-[#f7f8f9] border-b border-slate-200/70">
           <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-12 md:px-16">
             <motion.div
@@ -641,7 +630,6 @@ export default function About() {
           </div>
         </section>
 
-        {/* ================= 2. ABOUT US SECTION ================= */}
         <section
           style={itcFontFamily}
           className="relative w-full py-16 sm:py-24 bg-white border-b border-slate-100 overflow-hidden font-avant"
@@ -668,8 +656,6 @@ export default function About() {
                       className="w-full h-full object-cover object-center"
                     />
                   </AnimatePresence>
-
-                  
                 </div>
               </motion.div>
 
@@ -721,7 +707,6 @@ export default function About() {
           </div>
         </section>
 
-        {/* ================= 3. LEADERSHIP SECTION ================= */}
         <section
           style={itcFontFamily}
           className="relative w-full py-20 sm:py-28 bg-[#fff] border-t border-slate-200/70 overflow-hidden font-avant"
@@ -837,7 +822,6 @@ export default function About() {
           </div>
         </section>
 
-        {/* ================= 4. PEOPLE / TEAM SECTION ================= */}
         <section className="w-full py-10 sm:py-12 bg-[#FAFBFD] border-t border-gray-100 relative z-10 overflow-hidden">
           <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 md:px-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -895,7 +879,6 @@ export default function About() {
         <Valuesection />
         <LogoSlider />
 
-        {/* ================= CTA SECTION WITH CLICK-AND-DRAG DARTBOARD ================= */}
         <section
           ref={ctaRef}
           className="relative w-full pt-16 pb-20 sm:pt-24 sm:pb-32 px-4 sm:px-12 md:px-20 max-w-[1920px] mx-auto border-t border-slate-200/80 overflow-hidden font-avant"
@@ -903,7 +886,6 @@ export default function About() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[700px] lg:w-[900px] h-[350px] bg-gradient-to-tr from-[#0A95DC]/10 via-[#830FBC]/10 to-transparent blur-[110px] pointer-events-none rounded-full" />
           <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:28px_28px] opacity-40 pointer-events-none" />
 
-          {/* pointer-events-none on grid wrapper taaki right-side dartboard clicks block na hon */}
           <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start pointer-events-none">
             <div className="hidden lg:flex lg:col-span-3 flex-col justify-start space-y-2 select-none border-l border-slate-200 pl-8 pt-2 pointer-events-auto">
               <span className="text-xs uppercase tracking-[0.3em] font-semibold text-slate-400">Core Engine</span>
@@ -916,7 +898,6 @@ export default function About() {
             </div>
 
             <div className="lg:col-span-6 flex flex-col items-center text-center space-y-5 px-2 pointer-events-auto">
-              
               <h2 className="text-4xl sm:text-6xl md:text-7xl font-[800] tracking-tight text-[#003142] leading-[1.05] text-center">
                 LET&apos;S CREATE <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0A95DC] via-[#0A95DC] to-[#0A95DC] font-[800]">
@@ -940,9 +921,8 @@ export default function About() {
             <div className="hidden lg:block lg:col-span-3" />
           </div>
 
-          {/* z-20 rakha hai taaki CTA grid ke upar clicks receive kare, lekin fixed header (z-40/z-50) ke niche rahe */}
-          {isCtaInView && (
-            <div className="absolute top-0 right-0 sm:right-2 md:right-6 lg:right-10 z-20 pointer-events-none select-none w-[210px] h-[210px] sm:w-[310px] sm:h-[310px] md:w-[390px] md:h-[390px] lg:w-[460px] lg:h-[460px]">
+          {isCtaInView && isDesktop && (
+            <div className="hidden md:block absolute top-0 right-0 md:right-6 lg:right-10 z-20 pointer-events-none select-none md:w-[390px] md:h-[390px] lg:w-[460px] lg:h-[460px]">
               <DartBoard />
             </div>
           )}

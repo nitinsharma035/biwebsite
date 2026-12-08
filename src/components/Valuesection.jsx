@@ -212,7 +212,7 @@ export default function Valuesection() {
       <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 md:px-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-          {/* LEFT COLUMN: HEADING & INTERACTIVE BLOB */}
+          
           <div className="lg:col-span-4 flex flex-col justify-between self-stretch relative min-h-[360px] lg:min-h-[520px] items-center text-center lg:items-start lg:text-left">
             <div className="space-y-3 z-10 flex flex-col items-center lg:items-start">
               <div className="flex items-center justify-center lg:justify-start gap-2">
@@ -228,7 +228,7 @@ export default function Valuesection() {
               </h2>
             </div>
 
-            {/* Blob Wrapper: Left-to-Right Slide Animation (x: -180 -> 0) */}
+            
             <motion.div
               initial={{ opacity: 0, x: -180 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -246,7 +246,7 @@ export default function Valuesection() {
             </motion.div>
           </div>
 
-          {/* RIGHT COLUMN: 3x2 CLEAN GRID WITH BORDERS */}
+          
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-slate-100">
             {coreValues.map((val) => (
               <div

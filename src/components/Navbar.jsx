@@ -37,8 +37,6 @@ export default function Navbar() {
     { name: 'Career', path: '/career' },
     { name: 'Contact', path: '/contact' },
   ];
-
-  // Window resize detection for responsive transitions
   useEffect(() => {
     const checkScreen = () => {
       const mobile = window.innerWidth < 768;
@@ -81,7 +79,7 @@ export default function Navbar() {
         }
       `}</style>
 
-      {/* Sticky Header */}
+      
       <header
         style={{ ...itcStyle, zIndex: 99 }}
         className={`fixed top-0 left-0 w-full z-30 transition-all duration-300 ${
@@ -93,7 +91,7 @@ export default function Navbar() {
         }`}
       >
         <div className="w-full px-6 sm:px-10 md:px-14 flex items-center justify-between">
-          {/* Left: Logo + Tagline */}
+          
           <Link to="/" className="flex items-center gap-3 group">
             <img
               src={logoImage}
@@ -105,7 +103,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Right: Desktop Open Navigation Menu */}
+          
           <nav className="hidden md:flex items-center gap-7 lg:gap-10">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
@@ -125,7 +123,7 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right: Mobile Hamburger Button (Hidden on Desktop) */}
+          
           <div className="flex md:hidden items-center gap-3">
             <button
               type="button"
@@ -143,13 +141,13 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Drawer Menu */}
+      
       <AnimatePresence>
         {isOpen && isMobile && (
           <div style={itcStyle} className="fixed inset-0 z-50 overflow-hidden md:hidden">
             <div className="relative w-full h-full flex flex-col z-20 overflow-y-auto bg-blue-950">
               
-              {/* TOP PANEL */}
+              
               <motion.div
                 variants={mobilePanelVariants}
                 initial="initial"
@@ -158,7 +156,7 @@ export default function Navbar() {
                 transition={panelTransition}
                 className="w-full min-h-fit bg-blue-950 border-b border-white/10 flex flex-col justify-between p-6 sm:p-10"
               >
-                {/* Header Inside Panel */}
+                
                 <div className="flex items-center justify-between gap-3 mb-8">
                   <Link to="/" onClick={() => setIsOpen(false)} className="flex items-center gap-3 group">
                     <img
@@ -184,7 +182,7 @@ export default function Navbar() {
                   </button>
                 </div>
 
-                {/* Mobile Nav Links */}
+                
                 <nav className="flex flex-col space-y-3 sm:space-y-4 my-auto py-4">
                   {navLinks.map((link, idx) => (
                     <motion.div
@@ -208,7 +206,7 @@ export default function Navbar() {
                 </nav>
               </motion.div>
 
-              {/* BOTTOM PANEL */}
+              
               <motion.div
                 variants={mobilePanelVariants}
                 initial="initial"

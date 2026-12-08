@@ -87,7 +87,7 @@ export default function LogoSlider() {
         <div className="absolute left-0 top-0 bottom-0 w-24 md:w-44 bg-gradient-to-r from-gray-50 via-gray-50/20 to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-24 md:w-44 bg-gradient-to-l from-gray-50 via-gray-50/20 to-transparent z-10 pointer-events-none" />
 
-        {/* Row 1 */}
+        
         <div className="w-full overflow-hidden flex execution-layer">
           <div className="pure-css-marquee-left-v2 flex gap-6 md:gap-10 items-center">
             {row1Logos.map((logo, index) => (
@@ -119,7 +119,7 @@ export default function LogoSlider() {
           </div>
         </div>
 
-        {/* Row 2 */}
+        
         <div className="w-full overflow-hidden flex execution-layer">
           <div className="pure-css-marquee-right-v2 flex gap-6 md:gap-10 items-center">
             {row2Logos.map((logo, index) => (

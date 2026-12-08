@@ -239,7 +239,7 @@ export default function ServiceDetail() {
         style={itcStyle}
         className="w-full min-h-screen bg-[#f4f7ff] text-slate-900 overflow-x-hidden pt-20 sm:pt-24"
       >
-        {/* ================= 1. HERO SECTION ================= */}
+        
         <section className="relative w-full pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-10 bg-gradient-to-b from-[#F4F7FF] via-white to-[#FAFBFD]">
           <div className="max-w-5xl mx-auto text-center space-y-5">
             <span className="inline-block text-[11px] font-semibold tracking-[0.22em] uppercase text-[#5B4FE9]">
@@ -265,7 +265,7 @@ export default function ServiceDetail() {
             </div>
           </div>
 
-          {/* ================= 2. REELS CAROUSEL (SWIPER) ================= */}
+          
           <div className="max-w-7xl mx-auto mt-12 sm:mt-14">
             <div className="relative bg-white rounded-[2rem] p-5 sm:p-8 shadow-[0_20px_60px_rgba(15,23,42,0.06)] border border-slate-100">
               <p className="text-center text-xs sm:text-sm font-semibold text-slate-700 mb-6">
@@ -273,7 +273,7 @@ export default function ServiceDetail() {
               </p>
 
               <div className="relative px-2 sm:px-4">
-                {/* Prev Arrow */}
+                
                 <button
                   type="button"
                   aria-label="Previous reel"
@@ -282,7 +282,7 @@ export default function ServiceDetail() {
                   <ChevronLeft size={18} />
                 </button>
 
-                {/* Next Arrow */}
+                
                 <button
                   type="button"
                   aria-label="Next reel"
@@ -321,19 +321,19 @@ export default function ServiceDetail() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/20" />
 
-                        {/* Top Badge */}
+                        
                         <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[10px] font-semibold text-slate-900">
                           {reel.badge}
                         </span>
 
-                        {/* Center Play Button */}
+                        
                         <div className="absolute inset-0 flex items-center justify-center">
                           <div className="w-12 h-12 rounded-full bg-white/25 backdrop-blur-md border border-white/40 flex items-center justify-center text-white group-hover:scale-110 transition-transform">
                             <Play size={18} fill="currentColor" className="ml-0.5" />
                           </div>
                         </div>
 
-                        {/* Bottom Title */}
+                        
                         <div className="absolute bottom-3 left-3 right-3">
                           <p className="text-white text-xs sm:text-sm font-medium truncate">
                             {reel.title}
@@ -348,7 +348,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 3. STATS BAR ================= */}
+        
         <section className="w-full py-10 sm:py-14 px-4 sm:px-6 lg:px-10 bg-white border-y border-slate-100">
           <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {service.stats.map((stat, idx) => (
@@ -364,7 +364,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 4. TWO CORE PRODUCTS ================= */}
+        
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC]">
           <div className="max-w-7xl mx-auto space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -423,7 +423,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 5. COMPARISON TABLE ================= */}
+        
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-white">
           <div className="max-w-6xl mx-auto space-y-10">
             <div className="text-center space-y-2">
@@ -500,7 +500,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 6. INDUSTRIES / BUILT FOR BRANDS ================= */}
+        
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC]">
           <div className="max-w-7xl mx-auto space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -545,7 +545,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 7. FREQUENTLY ADDRESSED INQUIRIES ================= */}
+        
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-white">
           <div className="max-w-5xl mx-auto space-y-10">
             <div className="text-center space-y-2">
@@ -607,13 +607,13 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 8. SPLIT 2-COLUMN QUOTE SECTION (BELOW FAQ, LIGHT THEME) ================= */}
+        
         <section
           id="quote-form"
           className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC] border-t border-slate-100"
         >
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* LEFT COLUMN: PREMIUM CREATIVE PRODUCTION SHOWCASE */}
+            
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-3">
                 <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-[#5B4FE9]">
@@ -627,7 +627,7 @@ export default function ServiceDetail() {
                 </p>
               </div>
 
-              {/* 3 Deliverable Highlights */}
+              
               <div className="space-y-3.5 pt-1">
                 <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
                   <div className="w-9 h-9 rounded-xl bg-indigo-50 text-[#5B4FE9] flex items-center justify-center shrink-0 mt-0.5">
@@ -673,7 +673,7 @@ export default function ServiceDetail() {
               </div>
             </div>
 
-            {/* RIGHT COLUMN: QUOTE FORM */}
+            
             <div className="lg:col-span-7">
               <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
                 <div className="mb-6">

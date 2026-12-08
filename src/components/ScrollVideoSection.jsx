@@ -113,7 +113,6 @@ export default function ScrollVideoSection() {
             try {
               clip.currentTime = seekAt;
             } catch (e) {
-              // Ignore rapid seek exceptions on mobile browsers
             }
           }
         }
@@ -154,8 +153,6 @@ export default function ScrollVideoSection() {
 
       decodeTimer = setTimeout(start, 12000);
     };
-
-    // --- Silent Background Blob Preload for Instant Frame Seeking ---
     const preload = () => {
       const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
 
@@ -193,8 +190,6 @@ export default function ScrollVideoSection() {
           attach(VIDEO_URL);
         });
     };
-
-    // --- iOS Safari Frame Unlock ---
     const unlock = () => {
       const p = clip.play();
       if (p && p.then) {
@@ -208,8 +203,6 @@ export default function ScrollVideoSection() {
     unlockEvents.forEach((ev) => {
       window.addEventListener(ev, unlock, { once: true, passive: true });
     });
-
-    // --- Event Wiring ---
     window.addEventListener('scroll', readScroll, { passive: true });
     window.addEventListener('resize', readScroll);
 
@@ -239,10 +232,10 @@ export default function ScrollVideoSection() {
       style={{ fontFamily: "'ITC Avant Garde Gothic', sans-serif" }}
       className="relative w-full h-[560vh] min-h-[3200px] bg-white text-slate-950 font-avant select-none antialiased"
     >
-      {/* Sticky Full-Viewport Stage */}
+      
       <div className="sticky top-0 left-0 w-full h-screen overflow-hidden bg-white">
         
-        {/* 1. BACKGROUND VIDEO STAGE */}
+        
         <div className="absolute inset-0 z-0 overflow-hidden bg-white">
           <video
             ref={clipRef}
@@ -253,7 +246,7 @@ export default function ScrollVideoSection() {
             className="absolute top-1/2 left-1/2 w-full h-full -translate-x-1/2 -translate-y-1/2 scale-[1.02] object-cover contrast-[1.03] will-change-transform"
           />
 
-          {/* Pure White + Blue-400 Subtle Editorial Veil */}
+          
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
@@ -266,20 +259,20 @@ export default function ScrollVideoSection() {
             }}
           />
 
-          {/* Fine SVG Turbulence Grain */}
+          
           <div
             className="absolute -inset-1/2 opacity-[0.11] mix-blend-multiply pointer-events-none"
             style={{ backgroundImage: GRAIN_SVG_URI }}
           />
         </div>
 
-        {/* 2. TOP SCROLL PROGRESS METER (Blue-400 Hairline) */}
+        
         <i
           ref={meterRef}
           className="absolute top-0 left-0 z-50 h-[3px] w-full bg-blue-400 origin-left scale-x-0 shadow-[0_0_12px_rgba(96,165,250,0.65)]"
         />
 
-        {/* 3. CHROME HEADER */}
+        
         <header
           className="absolute top-0 left-0 right-0 z-40 flex items-center justify-between gap-3 px-4 sm:px-8 md:px-12 pt-4 pb-4"
           style={{
@@ -288,7 +281,7 @@ export default function ScrollVideoSection() {
               'linear-gradient(to bottom, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.80) 72%, rgba(255,255,255,0) 100%)',
           }}
         >
-          {/* Brand Mark */}
+          
           <div className="flex items-center gap-2.5 text-[15px] sm:text-base font-bold tracking-[-0.015em] text-slate-950 min-w-0 shrink">
             <span
               className="text-blue-400 text-lg leading-none hidden xs:inline-block"
@@ -299,7 +292,7 @@ export default function ScrollVideoSection() {
             <span>Cast &amp; Render</span>
           </div>
 
-          {/* Navigation */}
+          
           <nav className="flex items-center gap-4 sm:gap-7 shrink-0">
             <a
               href="#board"
@@ -324,7 +317,7 @@ export default function ScrollVideoSection() {
           </nav>
         </header>
 
-        {/* 4. CROSS-FADING PANELS LAYER */}
+        
         <main className="absolute inset-0 z-20 pointer-events-none">
           {PANEL_DATA.map((panel, index) => (
             <div
@@ -336,7 +329,7 @@ export default function ScrollVideoSection() {
               }}
               className="absolute inset-0 flex flex-col items-center justify-center text-center px-5 sm:px-10 md:px-16 opacity-0 will-change-[opacity,transform]"
             >
-              {/* Eyebrow Badge */}
+              
               <div className="inline-flex items-center justify-center flex-wrap gap-x-2.5 gap-y-1 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-blue-400/30 shadow-[0_2px_12px_rgba(96,165,250,0.12)] text-[11px] sm:text-[12.5px] font-semibold tracking-[0.06em] uppercase text-slate-700 mb-4 sm:mb-6 max-w-[46ch]">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
                 <span>{panel.eyebrowLeft}</span>
@@ -348,7 +341,7 @@ export default function ScrollVideoSection() {
                 )}
               </div>
 
-              {/* Display Heading */}
+              
               <h1 className="font-normal text-[clamp(30px,9.5vw,52px)] md:text-[clamp(44px,7.1vw,102px)] leading-[0.98] tracking-[-0.036em] text-slate-950 max-w-[12ch] md:max-w-[15ch] [text-wrap:balance]">
                 {panel.titleLines.map((line, i) => (
                   <React.Fragment key={i}>
@@ -358,12 +351,12 @@ export default function ScrollVideoSection() {
                 ))}
               </h1>
 
-              {/* Subtitle */}
+              
               <p className="mt-4 sm:mt-6 text-[15px] sm:text-[clamp(15px,1.28vw,19px)] leading-[1.55] tracking-[-0.008em] text-slate-600 font-normal max-w-[34ch] sm:max-w-[46ch] [text-wrap:pretty]">
                 {panel.sub}
               </p>
 
-              {/* CTA Pill Button */}
+              
               <div className="mt-7 sm:mt-10 pointer-events-auto w-full flex justify-center">
                 <Link
                   to={panel.ctaHref}

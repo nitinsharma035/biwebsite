@@ -286,7 +286,7 @@ export default function ServiceDetail() {
         style={itcStyle}
         className="w-full min-h-screen bg-[#F4F7FF] text-slate-900 overflow-x-hidden pt-20 sm:pt-24"
       >
-        {/* ================= 1. HERO SECTION ================= */}
+        
         <section className="relative w-full pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-10 bg-gradient-to-b from-[#F4F7FF] via-white to-[#FAFBFD]">
           <div className="max-w-5xl mx-auto text-center space-y-5">
             <span className="inline-block text-[11px] font-semibold tracking-[0.22em] uppercase text-[#5B4FE9]">
@@ -312,7 +312,7 @@ export default function ServiceDetail() {
             </div>
           </div>
 
-          {/* ================= 2. 16:9 WIDESCREEN PODCAST & VIDEO CAROUSEL (SWIPER) ================= */}
+          
           <div className="max-w-7xl mx-auto mt-12 sm:mt-14">
             <div className="relative bg-white rounded-[2rem] p-5 sm:p-8 shadow-[0_20px_60px_rgba(15,23,42,0.06)] border border-slate-100">
               <p className="text-center text-xs sm:text-sm font-semibold text-slate-700 mb-6">
@@ -320,7 +320,7 @@ export default function ServiceDetail() {
               </p>
 
               <div className="relative px-2 sm:px-4">
-                {/* Prev Arrow */}
+                
                 <button
                   type="button"
                   aria-label="Previous video"
@@ -329,7 +329,7 @@ export default function ServiceDetail() {
                   <ChevronLeft size={18} />
                 </button>
 
-                {/* Next Arrow */}
+                
                 <button
                   type="button"
                   aria-label="Next video"
@@ -367,24 +367,24 @@ export default function ServiceDetail() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/20" />
 
-                        {/* Top Left Badge */}
+                        
                         <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-[10px] font-semibold text-slate-900">
                           {video.badge}
                         </span>
 
-                        {/* Top Right Duration */}
+                        
                         <span className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm text-[10px] font-medium text-white">
                           {video.duration}
                         </span>
 
-                        {/* Center Play Button */}
+                        
                         <div className="absolute inset-0 flex items-center justify-center">
                           <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white/25 backdrop-blur-md border border-white/50 flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-[#5B4FE9] group-hover:border-[#5B4FE9] transition-all">
                             <Play size={20} fill="currentColor" className="ml-0.5" />
                           </div>
                         </div>
 
-                        {/* Bottom Title */}
+                        
                         <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2">
                           <p className="text-white text-xs sm:text-sm font-semibold line-clamp-1">
                             {video.title}
@@ -402,7 +402,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= VIDEO LIGHTBOX MODAL ================= */}
+        
         <AnimatePresence>
           {activeVideo && (
             <motion.div
@@ -451,7 +451,7 @@ export default function ServiceDetail() {
           )}
         </AnimatePresence>
 
-        {/* ================= 3. STATS BAR ================= */}
+        
         <section className="w-full py-10 sm:py-14 px-4 sm:px-6 lg:px-10 bg-white border-y border-slate-100">
           <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {service.stats.map((stat, idx) => (
@@ -467,7 +467,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 4. TWO CORE SOLUTIONS ================= */}
+        
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC]">
           <div className="max-w-7xl mx-auto space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -526,7 +526,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 5. COMPARISON TABLE ================= */}
+        
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-white">
           <div className="max-w-6xl mx-auto space-y-10">
             <div className="text-center space-y-2">
@@ -603,7 +603,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 6. INDUSTRIES / BUILT FOR BRANDS ================= */}
+        
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC]">
           <div className="max-w-7xl mx-auto space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -648,7 +648,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 7. FREQUENTLY ADDRESSED INQUIRIES ================= */}
+        
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-white">
           <div className="max-w-5xl mx-auto space-y-10">
             <div className="text-center space-y-2">
@@ -710,13 +710,13 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 8. SPLIT 2-COLUMN QUOTE SECTION (BELOW FAQ, LIGHT THEME) ================= */}
+        
         <section
           id="quote-form"
           className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC] border-t border-slate-100"
         >
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* LEFT COLUMN: PRODUCTION DELIVERABLES */}
+            
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-3">
                 <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-[#5B4FE9]">
@@ -730,7 +730,7 @@ export default function ServiceDetail() {
                 </p>
               </div>
 
-              {/* 3 Deliverable Highlights */}
+              
               <div className="space-y-3.5 pt-1">
                 {service.formOptions.highlights.map((item, idx) => (
                   <div
@@ -753,7 +753,7 @@ export default function ServiceDetail() {
               </div>
             </div>
 
-            {/* RIGHT COLUMN: QUOTE FORM */}
+            
             <div className="lg:col-span-7">
               <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
                 <div className="mb-6">

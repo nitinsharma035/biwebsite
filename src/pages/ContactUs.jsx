@@ -74,19 +74,19 @@ export default function ContactPage() {
         />
       </Helmet>
 
-      {/* Main Full-Width Section */}
+      
       <section
         style={itcStyle}
         className="relative w-full min-h-screen flex flex-col gap-8 lg:gap-10 px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32 pb-14 bg-[#FAFBFD] font-avant select-none antialiased overflow-x-hidden"
       >
-        {/* ================= ROW 1: FULL-WIDTH CONTACT CARDS ================= */}
+        
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: easeCinematic }}
           className="w-full grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6"
         >
-          {/* Email Card */}
+          
           <div className="bg-white rounded-[1.5rem] p-5 sm:p-6 flex items-center gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-slate-200/70 hover:border-[#0A95DC]/50 transition-all">
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0A95DC] to-[#0066FF] text-white flex items-center justify-center shrink-0 shadow-sm">
               <Mail size={20} />
@@ -104,7 +104,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Phone Card */}
+          
           <div className="bg-white rounded-[1.5rem] p-5 sm:p-6 flex items-center gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-slate-200/70 hover:border-[#0A95DC]/50 transition-all">
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0A95DC] to-[#0066FF] text-white flex items-center justify-center shrink-0 shadow-sm">
               <Phone size={20} />
@@ -128,7 +128,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Office Card */}
+          
           <div className="bg-white rounded-[1.5rem] p-5 sm:p-6 flex items-center gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-slate-200/70 hover:border-[#0A95DC]/50 transition-all">
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0A95DC] to-[#0066FF] text-white flex items-center justify-center shrink-0 shadow-sm">
               <MapPin size={20} />
@@ -144,9 +144,9 @@ export default function ContactPage() {
           </div>
         </motion.div>
 
-        {/* ================= ROW 2: MAP (LEFT) & FORM (RIGHT) ================= */}
+        
         <div className="w-full flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-          {/* Left Column: Map */}
+          
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -165,7 +165,7 @@ export default function ContactPage() {
             ></iframe>
           </motion.div>
 
-          {/* Right Column: Contact Form */}
+          
           <motion.aside
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}

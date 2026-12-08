@@ -1,8 +1,6 @@
 import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { LuArrowRight, LuChevronLeft, LuChevronRight } from 'react-icons/lu';
-
-// Swiper React components & styles
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 import 'swiper/css';
@@ -76,7 +74,7 @@ export default function ServicesLightSection() {
     >
       <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 md:px-20">
         
-        {/* ================= HEADER ================= */}
+        
         <div className="w-full flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-slate-200 mb-8 sm:mb-12">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold tracking-wider uppercase mb-3">
@@ -93,7 +91,7 @@ export default function ServicesLightSection() {
               Empowering forward-thinking companies through world-class design, engineering, and digital identity.
             </p>
 
-            {/* Custom Navigation Arrows */}
+            
             <div className="flex items-center gap-3 pt-2">
               <button
                 type="button"
@@ -115,8 +113,8 @@ export default function ServicesLightSection() {
           </div>
         </div>
 
-        {/* ================= TRUE HARDWARE-ACCELERATED INFINITE CAROUSEL ================= */}
-        {/* pt-2 pb-8 add kiya hai taaki shadow clip na ho aur neeche wale div ko touch na kare */}
+        
+        
         <div className="w-full overflow-hidden pt-2 pb-8">
           <Swiper
             modules={[Autoplay, Navigation]}
@@ -164,7 +162,7 @@ export default function ServicesLightSection() {
                   className="group flex flex-col justify-between h-full py-6 px-4 sm:px-6 rounded-2xl border border-slate-200 hover:border-slate-300 bg-white shadow-lg transition-all duration-300 no-underline select-none cursor-grab active:cursor-grabbing"
                 >
                   <div>
-                    {/* Video Container */}
+                    
                     <div className="w-full aspect-[4/3] overflow-hidden mb-6 relative rounded-xl bg-slate-100">
                       <video
                         autoPlay
@@ -179,18 +177,18 @@ export default function ServicesLightSection() {
                       <div className="absolute inset-0 group-hover:bg-transparent transition-colors duration-300 pointer-events-none border border-slate-200 rounded-xl" />
                     </div>
 
-                    {/* Title */}
+                    
                     <h3 className="text-xl sm:text-2xl font-normal tracking-normal text-slate-900 mb-2.5 text-left group-hover:text-[#830fbc] transition-colors duration-300">
                       {item.title}
                     </h3>
 
-                    {/* Description */}
+                    
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-6 text-left line-clamp-3">
                       {item.description}
                     </p>
                   </div>
 
-                  {/* Bottom Action Link */}
+                  
                   <div className="pt-4 border-t border-slate-100 flex items-center justify-between mt-auto">
                     <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase group-hover:text-slate-900 transition-colors">
                       Explore Service
@@ -204,7 +202,7 @@ export default function ServicesLightSection() {
           </Swiper>
         </div>
 
-        {/* ================= VIEW ALL SERVICES BUTTON ================= */}
+        
         <div className="mt-6 sm:mt-12 flex justify-center">
           <Link
             to="/services"

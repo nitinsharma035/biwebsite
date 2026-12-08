@@ -320,8 +320,6 @@ export default function ServiceDetail() {
   const { slug } = useParams();
   const [activeTabIdx, setActiveTabIdx] = useState(0);
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
-
-  // Fallback to social-media-marketing if slug not found
   const service = servicesDatabase[slug] || servicesDatabase["social-media-marketing"];
 
   return (
@@ -337,10 +335,10 @@ export default function ServiceDetail() {
         style={itcStyle} 
         className="w-full min-h-screen bg-[#FAFBFD] text-slate-900 font-avant selection:bg-[#830FBC]/20 overflow-x-hidden pt-20 sm:pt-24 md:pt-14 "
       >
-        {/* ================= 1. EDITORIAL HERO SECTION ================= */}
+        
         <section className="relative w-full py-16 sm:py-20 md:py-24 px-6 sm:px-12 md:px-20 bg-white border-b border-slate-200/70 overflow-hidden">
           
-          {/* Ambient Glow */}
+          
           <div 
             className="absolute -top-32 left-1/3 w-[550px] h-[550px] rounded-full blur-[150px] pointer-events-none opacity-20"
             style={{ backgroundColor: service.accent }}
@@ -349,7 +347,7 @@ export default function ServiceDetail() {
 
           <div className="relative z-10 max-w-7xl mx-auto space-y-8">
             
-            {/* Top Navigation Row */}
+            
             <div className="flex items-center justify-between">
               <Link 
                 to="/services" 
@@ -362,7 +360,7 @@ export default function ServiceDetail() {
               
             </div>
 
-            {/* Main Headline & Action Bar */}
+            
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
               <div className="lg:col-span-8 space-y-4 text-left">
                 <span 
@@ -388,7 +386,7 @@ export default function ServiceDetail() {
               </div>
             </div>
 
-            {/* Tagline */}
+            
             <p className="text-slate-500 text-sm sm:text-base md:text-lg max-w-3xl leading-relaxed font-normal pt-2">
               {service.tagline}
             </p>
@@ -396,7 +394,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 2. CINEMATIC MEDIA STRIP ================= */}
+        
         <section className="relative w-full px-6 sm:px-12 md:px-20 -mt-8 sm:-mt-12 z-20">
           <div className="max-w-7xl mx-auto">
             <div className="relative w-full aspect-[16/7] rounded-[2rem] sm:rounded-[2.8rem] overflow-hidden bg-slate-900 border-[6px] border-white shadow-[0_25px_60px_rgba(0,0,0,0.06)]">
@@ -410,7 +408,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 3. STATISTICAL BENCHMARKS ================= */}
+        
         <section className="relative w-full py-16 sm:py-24 px-6 sm:px-12 md:px-20 max-w-7xl mx-auto">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {service.metrics.map((item, idx) => (
@@ -429,7 +427,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 4. TABBED CAPABILITY MATRIX ================= */}
+        
         <section className="relative w-full py-20 sm:py-28 px-6 sm:px-12 md:px-20 border-y border-slate-200/70 bg-white">
           <div className="max-w-7xl mx-auto space-y-12">
             
@@ -445,7 +443,7 @@ export default function ServiceDetail() {
                
             </div>
 
-            {/* Dynamic Tab Switcher */}
+            
             <div className="flex flex-wrap gap-2.5">
               {service.tabs.map((tab, idx) => {
                 const isActive = activeTabIdx === idx;
@@ -465,7 +463,7 @@ export default function ServiceDetail() {
               })}
             </div>
 
-            {/* Active Tab Panel */}
+            
             <div className="rounded-[2.2rem] bg-[#FAFBFD] border border-slate-200/90 p-8 sm:p-12 md:p-14">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -481,7 +479,6 @@ export default function ServiceDetail() {
                       style={{ color: service.accent }}
                       className="text-xs font-normal tracking-[0.2em] uppercase font-mono block"
                     >
-                      // {service.tabs[activeTabIdx].name}
                     </span>
                     <h3 className="text-2xl sm:text-3xl font-normal text-[#003142] tracking-tight">
                       {service.tabs[activeTabIdx].headline}
@@ -513,7 +510,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 5. 4-PHASE EXECUTION ENGINE ================= */}
+        
         <section className="relative w-full py-20 sm:py-28 px-6 sm:px-12 md:px-20 max-w-7xl mx-auto space-y-16">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <span className="text-xs font-normal tracking-[0.25em] text-[#830FBC] uppercase">
@@ -546,7 +543,7 @@ export default function ServiceDetail() {
             ))}
           </div>
         </section> 
-       {/* ================= 6. FREQUENTLY ADDRESSED INQUIRIES ================= */}
+       
 <section className="relative w-full py-20 sm:py-28 px-6 sm:px-12 md:px-20 border-t border-slate-200/70 bg-white">
   <div className="max-w-4xl mx-auto space-y-12">
     
@@ -584,7 +581,7 @@ export default function ServiceDetail() {
               </div>
             </div>
 
-            {/* Smooth Non-Glitch Accordion Container */}
+            
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div

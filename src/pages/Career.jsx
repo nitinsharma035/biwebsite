@@ -158,7 +158,7 @@ export default function CareerPage() {
           />
         </Helmet>
 
-        {/* Ambient Gradient Flares */}
+        
         <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
           <div className="absolute top-[10%] right-[-8%] w-[50vw] h-[50vw] bg-gradient-to-br from-[#0A95DC]/10 to-[#830FBC]/10 rounded-full blur-[140px] animate-[pulse_9s_infinite_alternate]" />
           <div className="absolute top-[55%] left-[-12%] w-[60vw] h-[60vw] bg-gradient-to-tr from-[#830FBC]/10 to-[#0A95DC]/10 rounded-full blur-[160px] animate-[pulse_11s_infinite_alternate]" />
@@ -166,7 +166,7 @@ export default function CareerPage() {
         </div>
  
 
-        {/* ================= HERO HEADER ================= */}
+        
         <motion.header 
           initial="hidden"
           whileInView="visible"
@@ -200,7 +200,7 @@ export default function CareerPage() {
           </div>
         </motion.header>
 
-        {/* ================= STATS STRIP ================= */}
+        
         <motion.section 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -223,7 +223,7 @@ export default function CareerPage() {
           ))}
         </motion.section>
 
-        {/* ================= CULTURE & EXTRAS ================= */}
+        
         <section className="w-full max-w-7xl mx-auto px-6 sm:px-12 md:px-16 mb-28 relative z-10">
           <div className="w-full text-center mb-16 space-y-2">
             <span className="text-xs font-normal tracking-[0.25em] text-[#0A95DC] uppercase block">
@@ -267,7 +267,6 @@ export default function CareerPage() {
               >
                 <div className="space-y-4">
                   <span className="text-xs font-normal tracking-widest text-[#830FBC]">
-                    // {perk.tag}
                   </span>
                   <h3 className="text-xl font-normal text-[#003142] tracking-tight group-hover:text-[#0A95DC] transition-colors">
                     {perk.title}
@@ -282,7 +281,7 @@ export default function CareerPage() {
           </motion.div>
         </section>
 
-        {/* ================= OPEN OPPORTUNITIES SECTION ================= */}
+        
         <section className="w-full max-w-7xl mx-auto px-6 sm:px-12 md:px-16 mb-36 relative z-10">
           <div className="w-full flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4 pb-6 border-b border-slate-200">
             <div className="text-left">
@@ -300,7 +299,7 @@ export default function CareerPage() {
 
           <div className="w-full flex flex-col lg:flex-row gap-10 relative items-start">
             
-            {/* Left Accordion List */}
+            
             <div className="flex-1 w-full flex flex-col gap-5 z-10">
               {openingsData.map((job) => {
                 const isOpened = expandedJob === job.id;
@@ -315,7 +314,7 @@ export default function CareerPage() {
                         : "border-slate-200/80 hover:border-slate-300 shadow-sm"
                     }`}
                   >
-                    {/* Header Item */}
+                    
                     <div 
                       onClick={() => setExpandedJob(isOpened ? null : job.id)}
                       className="w-full p-6 sm:p-8 flex items-center justify-between gap-6 cursor-pointer select-none"
@@ -344,7 +343,7 @@ export default function CareerPage() {
                       </div>
                     </div>
 
-                    {/* Expandable Details */}
+                    
                     <AnimatePresence initial={false}>
                       {isOpened && (
                         <motion.div
@@ -403,7 +402,7 @@ export default function CareerPage() {
               })}
             </div>
 
-            {/* Right Fixed-Height Sticky Preview Container */}
+            
             <div className="hidden lg:block w-[400px] h-[550px] shrink-0 sticky top-36 overflow-hidden rounded-[2.5rem] bg-white border border-slate-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.06)] p-2">
               <div className="relative w-full h-full rounded-[2rem] overflow-hidden bg-slate-900">
                 <AnimatePresence mode="wait">

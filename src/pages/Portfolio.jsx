@@ -538,7 +538,7 @@ export default function PortfolioPage() {
       */}
       <StackSpread headerHeight={80} />
 
-      {/* FEATURED WORK GRID SECTION */}
+      
       <section className="relative bg-[#FAFBFD] py-16 sm:py-24 md:py-28 overflow-hidden z-20">
         <div className="w-full max-w-[1920px] mx-auto px-5 sm:px-10 md:px-16 lg:px-20">
           <div className="w-full flex flex-col md:flex-row items-center md:items-start justify-between gap-4 sm:gap-6 md:gap-8 pb-10 sm:pb-14 mb-8 sm:mb-12 text-center md:text-left border-b border-slate-200/80">

@@ -6,10 +6,7 @@ export default function Footer() {
   const [showTermsBar, setShowTermsBar] = useState(false);
 
   useEffect(() => { 
-    // Check karein agar user pehle accept kar chuka hai
     const hasAccepted = localStorage.getItem('termsAccepted');
-
-    // Agar accept nahi kiya hai (ya decline kiya tha), tabhi popup show karein
     if (!hasAccepted) {
       const timer = setTimeout(() => {
         setShowTermsBar(true);
@@ -20,14 +17,11 @@ export default function Footer() {
   }, []);
 
   const handleAcceptTerms = () => {
-    // LocalStorage mein save karein taaki aage page load par na aaye
     localStorage.setItem('termsAccepted', 'true');
     setShowTermsBar(false);
   };
 
   const handleDeclineTerms = () => {
-    // Sirf current screen se band karein, save nahi karein
-    // Agle page load/refresh par yeh wapas dikhega
     setShowTermsBar(false);
   };
 
@@ -39,11 +33,11 @@ export default function Footer() {
         }} 
         className="relative bg-[#003142] text-white overflow-hidden font-avant"
       >  
-        {/* ================= MAIN CONTENT ================= */}
+        
         <div className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-8 md:px-20 pt-20 pb-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-14 pb-16 border-b border-white/15">
             
-            {/* Col 1: Brand Info & Partner Badges */}
+            
             <div className="lg:col-span-4 space-y-7">
               <div className="flex items-center">
                 <img src="/new-images/logo.webp" alt="Being Ingenious Logo" className="w-20 h-20 sm:w-20 sm:h-20 object-contain" />
@@ -62,7 +56,7 @@ export default function Footer() {
               </div>
             </div> 
 
-            {/* Col 2 & 3: COMPANY & OUR SERVICES */}
+            
             <div className="col-span-1 md:col-span-2 lg:col-span-5 grid grid-cols-2 gap-6 sm:gap-8"> 
               <div className="space-y-6">
                 <h4 className="text-sm font-bold tracking-wider text-[#fff] uppercase">
@@ -131,7 +125,7 @@ export default function Footer() {
               </div> 
             </div> 
 
-            {/* Col 4: REACH US */}
+            
             <div className="lg:col-span-3 space-y-6">
               <h4 className="text-sm font-bold tracking-wider text-[#fff] capitalize">
                 Being Ingenious Media Pvt. Ltd.
@@ -169,7 +163,7 @@ export default function Footer() {
 
           </div> 
 
-          {/* Bottom Bar */}
+          
           <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs tracking-wider capitalize text-white/70 font-normal">
             <p>
               &copy; 2026 Being Ingenious. All rights reserved.
@@ -188,7 +182,7 @@ export default function Footer() {
         </div>
       </footer>
 
-      {/* ================= FIXED TERMS & CONDITIONS POPUP BAR ================= */}
+      
       {showTermsBar && (
         <div 
           style={{ fontFamily: "'ITC Avant Garde Gothic', sans-serif" }}
@@ -214,7 +208,7 @@ export default function Footer() {
                 </Link>.
               </p>
 
-              {/* Accept & Decline Action Buttons */}
+              
               <div className="flex items-center gap-2.5 pt-2">
                 <button
                   type="button"

@@ -16,8 +16,6 @@ import {
 } from "lucide-react";
 
 const itcStyle = { fontFamily: "'ITC Avant Garde Gothic', 'ITCAvantGardeStd', 'Satoshi', sans-serif" };
-
-// 1. Top Beauty, Salon & Skincare Videos Data
 const beautyVideos = [
   {
     id: "v1",
@@ -55,8 +53,6 @@ const beautyVideos = [
     image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80"
   }
 ];
-
-// 2. Creative Showcase Carousel Data (Only Creative Images)
 const creativeImages = [
   {
     id: "c1",
@@ -89,8 +85,6 @@ const creativeImages = [
     alt: "Makeup & Bridal Studio Creative 6"
   }
 ];
-
-// 3. Beauty, Wellness & Personal Care Solutions Data
 const solutions = [
   {
     icon: Sparkles,
@@ -113,8 +107,6 @@ const solutions = [
     desc: "Automated WhatsApp refill reminders, membership renewals, and personalized customer retention flows."
   }
 ];
-
-// 4. Beauty Reels & Skincare Shorts Gallery (Bottom Slider Data)
 const bottomReels = [
   {
     id: "r1",
@@ -159,8 +151,6 @@ const bottomReels = [
     image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80"
   }
 ];
-
-// 5. Partner Beauty & Wellness Brands Data (Replace logo paths with your actual clients)
 const partnerLogos = [
   {
     id: "p1",
@@ -241,8 +231,6 @@ export default function BeautyWellness() {
       window.removeEventListener("resize", checkReelsScrollState);
     };
   }, []);
-
-  // Owl-style Auto-play for Creative Carousel
   useEffect(() => {
     const interval = setInterval(() => {
       if (!creativeSliderRef.current) return;
@@ -259,8 +247,6 @@ export default function BeautyWellness() {
 
     return () => clearInterval(interval);
   }, []);
-
-  // 1 Video Per Slide in Mobile
   const handleTopScroll = (direction) => {
     if (!topSliderRef.current) return;
     const container = topSliderRef.current;
@@ -271,8 +257,6 @@ export default function BeautyWellness() {
       behavior: "smooth"
     });
   };
-
-  // Creative Carousel Scroll Handler
   const handleCreativeScroll = (direction) => {
     if (!creativeSliderRef.current) return;
     const container = creativeSliderRef.current;
@@ -283,8 +267,6 @@ export default function BeautyWellness() {
       behavior: "smooth"
     });
   };
-
-  // 1 Reel Per Slide in Mobile
   const handleReelsScroll = (direction) => {
     if (!reelsSliderRef.current) return;
     const container = reelsSliderRef.current;
@@ -306,7 +288,7 @@ export default function BeautyWellness() {
         />
       </Helmet>
 
-      {/* Marquee Animation Keyframes */}
+      
       <style>
         {`
           @keyframes marquee-scroll {
@@ -326,7 +308,7 @@ export default function BeautyWellness() {
 
       <div style={itcStyle} className="w-full bg-[#FAFBFD] text-slate-900 select-none overflow-x-hidden">
 
-        {/* ===================== HERO SECTION ===================== */}
+        
         <section
           className="relative w-full min-h-[580px] lg:min-h-[640px] flex items-center bg-cover bg-right lg:bg-center overflow-hidden"
           style={{
@@ -375,7 +357,7 @@ export default function BeautyWellness() {
           </div>
         </section>
 
-        {/* ===================== WATCH OUR BEAUTY & WELLNESS VIDEOS ===================== */}
+        
         <section className="w-full py-12 sm:py-16 bg-white border-b border-slate-100">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12">
             <div className="flex items-center justify-between mb-8">
@@ -449,7 +431,7 @@ export default function BeautyWellness() {
           </div>
         </section>
 
-        {/* ===================== CREATIVE & CAMPAIGNS SHOWCASE SECTION ===================== */}
+        
         <section className="w-full py-16 sm:py-24 bg-[#F8FAFC]">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
@@ -477,7 +459,7 @@ export default function BeautyWellness() {
             </div>
 
             <div className="lg:col-span-7 w-full">
-              {/* Mobile View */}
+              
               <div className="flex flex-col items-center gap-6 lg:hidden w-full">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -551,7 +533,7 @@ export default function BeautyWellness() {
                 </div>
               </div>
 
-              {/* Desktop View */}
+              
               <div className="hidden lg:flex relative w-full items-center justify-center min-h-[480px]">
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
@@ -655,7 +637,7 @@ export default function BeautyWellness() {
           </div>
         </section>
 
-        {/* ===================== CREATIVE IMAGES OWL-STYLE CAROUSEL ===================== */}
+        
         <section className="w-full py-12 sm:py-16 bg-white border-t border-slate-100">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12">
             <div className="flex items-center justify-between mb-6">
@@ -711,7 +693,7 @@ export default function BeautyWellness() {
           </div>
         </section>
 
-        {/* ===================== COMPLETE BEAUTY & WELLNESS MARKETING SOLUTIONS ===================== */}
+        
         <section className="w-full py-16 sm:py-20 bg-white">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12 text-center">
             <h2 className="text-2xl sm:text-4xl font-bold text-[#003142] tracking-tight mb-2">
@@ -743,7 +725,7 @@ export default function BeautyWellness() {
           </div>
         </section>
 
-        {/* ===================== BEAUTY REELS & SKINCARE SHORTS (1-1 SLIDE IN MOBILE) ===================== */}
+        
         <section className="w-full py-16 sm:py-20 bg-[#F8FAFC]">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
@@ -779,7 +761,7 @@ export default function BeautyWellness() {
               </div>
             </div>
 
-            {/* Mobile: 1 Reel per swipe with snap-mandatory */}
+            
             <div
               ref={reelsSliderRef}
               onScroll={checkReelsScrollState}
@@ -820,7 +802,7 @@ export default function BeautyWellness() {
           </div>
         </section>
 
-        {/* ===================== TRUSTED BY LEADING BEAUTY & WELLNESS BRANDS ===================== */}
+        
         <section className="w-full py-16 sm:py-20 bg-white border-y border-slate-100 overflow-hidden relative">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12 text-center mb-10">
             <h2 className="text-2xl sm:text-4xl font-bold text-[#003142] tracking-tight mb-2">
@@ -873,7 +855,7 @@ export default function BeautyWellness() {
           </div>
         </section>
 
-        {/* ===================== LEAD GENERATION & CONTACT FORM ===================== */}
+        
         <section className="w-full py-16 sm:py-20 bg-[#F0F7FD] relative overflow-hidden">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12">
             <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-150 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
