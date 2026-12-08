@@ -1,7 +1,7 @@
+import CareerDetail from "./pages/CareerDetail";
 import React, { useState, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import CareerDetail from "./pages/CareerDetail";
 import {
   ArrowLeft,
   MapPin,
