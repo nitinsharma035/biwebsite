@@ -103,28 +103,28 @@ export default function Footer() {
                 </h4>
                 <ul className="space-y-4 text-xs sm:text-sm font-normal text-white/80 p-0 list-none">
                   <li>
-                    <Link to="/services/branding-strategy" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
-                      Branding & Strategy
+                    <Link to="services/branding-communication" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
+                      Branding & Communication
                     </Link>
                   </li>
                   <li>
-                    <Link to="/services/social-media-marketing" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
-                      Social Media Marketing
+                    <Link to="services/web-development" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
+                      Web Design & Development
                     </Link>
                   </li>
                   <li>
-                    <Link to="/services/performance-marketing" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
-                      Performance Marketing
+                    <Link to="services/seo-digital-marketing" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
+                      SEO & Digital Marketing
                     </Link>
                   </li>
                   <li>
-                    <Link to="/services/website-technology" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
-                      Website & Technology
+                    <Link to="services/ecommerce-marketing" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
+                      E-commerce Marketing
                     </Link>
                   </li>
                   <li>
-                    <Link to="/services/public-relations-media" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
-                      Public Relations & Media
+                    <Link to="services/podcast-video-production" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
+                      Podcast & Video Production
                     </Link>
                   </li>
                 </ul>
