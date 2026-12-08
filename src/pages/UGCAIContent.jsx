@@ -18,6 +18,9 @@ import {
   HeartPulse,
   Utensils,
   Sparkles,
+  Film,
+  Zap,
+  ShieldCheck,
 } from "lucide-react";
 
 const itcStyle = {
@@ -215,8 +218,8 @@ export default function ServiceDetail() {
     phone: "",
     email: "",
     industry: "",
-    requirement: "Both Human UGC & AI Videos",
-    packageType: "Starter Pack (5-10 Videos)",
+    requirement: "",
+    packageType: "",
   });
 
   const handleFormSubmit = (e) => {
@@ -234,7 +237,7 @@ export default function ServiceDetail() {
 
       <main
         style={itcStyle}
-        className="w-full min-h-screen bg-[#FAFBFD] text-slate-900 overflow-x-hidden pt-20 sm:pt-24"
+        className="w-full min-h-screen bg-[#f4f7ff] text-slate-900 overflow-x-hidden pt-20 sm:pt-24"
       >
         {/* ================= 1. HERO SECTION ================= */}
         <section className="relative w-full pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-10 bg-gradient-to-b from-[#F4F7FF] via-white to-[#FAFBFD]">
@@ -542,149 +545,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* ================= 7. DARK CUSTOM QUOTE FORM ================= */}
-        <section
-          id="quote-form"
-          className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-10 bg-gradient-to-br from-[#13113A] via-[#1C1652] to-[#2B155E] text-white"
-        >
-          <div className="max-w-3xl mx-auto">
-            <div className="bg-white/[0.06] backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl">
-              <div className="text-center space-y-2 mb-8">
-                <h2 className="text-2xl sm:text-3xl font-bold">
-                  Get Your Custom Video Quote
-                </h2>
-                <p className="text-xs sm:text-sm text-indigo-200/80">
-                  Fill in a few details and our team will get back to you within 24 hours.
-                </p>
-              </div>
-
-              <form onSubmit={handleFormSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-[11px] text-indigo-200 mb-1.5">
-                      Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Your full name"
-                      value={formData.name}
-                      onChange={(e) =>
-                        setFormData({ ...formData, name: e.target.value })
-                      }
-                      className="w-full px-4 py-3 rounded-xl bg-[#0F0D2E]/80 border border-white/10 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#7C3AED]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] text-indigo-200 mb-1.5">
-                      Company Name
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Your brand or company"
-                      value={formData.company}
-                      onChange={(e) =>
-                        setFormData({ ...formData, company: e.target.value })
-                      }
-                      className="w-full px-4 py-3 rounded-xl bg-[#0F0D2E]/80 border border-white/10 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#7C3AED]"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-[11px] text-indigo-200 mb-1.5">
-                      Phone Number *
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="+91 98765 43210"
-                      value={formData.phone}
-                      onChange={(e) =>
-                        setFormData({ ...formData, phone: e.target.value })
-                      }
-                      className="w-full px-4 py-3 rounded-xl bg-[#0F0D2E]/80 border border-white/10 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#7C3AED]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] text-indigo-200 mb-1.5">
-                      Email *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="you@company.com"
-                      value={formData.email}
-                      onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
-                      }
-                      className="w-full px-4 py-3 rounded-xl bg-[#0F0D2E]/80 border border-white/10 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#7C3AED]"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] text-indigo-200 mb-1.5">
-                    Industry / Category
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. D2C Skincare, Real Estate, EdTech"
-                    value={formData.industry}
-                    onChange={(e) =>
-                      setFormData({ ...formData, industry: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-[#0F0D2E]/80 border border-white/10 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#7C3AED]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] text-indigo-200 mb-1.5">
-                    What do you need?
-                  </label>
-                  <select
-                    value={formData.requirement}
-                    onChange={(e) =>
-                      setFormData({ ...formData, requirement: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-[#0F0D2E] border border-white/10 text-sm text-white focus:outline-none focus:border-[#7C3AED]"
-                  >
-                    <option>Both Human UGC & AI Videos</option>
-                    <option>Human UGC Videos Only</option>
-                    <option>AI Video Content Only</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] text-indigo-200 mb-1.5">
-                    Select a package
-                  </label>
-                  <select
-                    value={formData.packageType}
-                    onChange={(e) =>
-                      setFormData({ ...formData, packageType: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-[#0F0D2E] border border-white/10 text-sm text-white focus:outline-none focus:border-[#7C3AED]"
-                  >
-                    <option>Starter Pack (5-10 Videos)</option>
-                    <option>Growth Pack (15-25 Videos)</option>
-                    <option>Scale Retainer (30+ Videos / Month)</option>
-                  </select>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full mt-2 py-3.5 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#2563EB] text-white text-sm font-semibold shadow-lg shadow-purple-600/30 hover:opacity-95 transition active:scale-[0.99]"
-                >
-                  Get My Quote
-                </button>
-              </form>
-            </div>
-          </div>
-        </section>
-
-        {/* ================= 8. FREQUENTLY ADDRESSED INQUIRIES ================= */}
+        {/* ================= 7. FREQUENTLY ADDRESSED INQUIRIES ================= */}
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-white">
           <div className="max-w-5xl mx-auto space-y-10">
             <div className="text-center space-y-2">
@@ -742,6 +603,248 @@ export default function ServiceDetail() {
                   </div>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= 8. SPLIT 2-COLUMN QUOTE SECTION (BELOW FAQ, LIGHT THEME) ================= */}
+        <section
+          id="quote-form"
+          className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC] border-t border-slate-100"
+        >
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* LEFT COLUMN: PREMIUM CREATIVE PRODUCTION SHOWCASE */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="space-y-3">
+                <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-[#5B4FE9]">
+                  START YOUR CAMPAIGN
+                </span>
+                <h2 className="text-2xl sm:text-4xl font-bold text-[#0F172A] leading-tight">
+                  Scale Your Ads With Scroll-Stopping Videos
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                  Share your brand goals and get a tailored creative strategy, hook ideas, and transparent pricing within 24 hours.
+                </p>
+              </div>
+
+              {/* 3 Deliverable Highlights */}
+              <div className="space-y-3.5 pt-1">
+                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                  <div className="w-9 h-9 rounded-xl bg-indigo-50 text-[#5B4FE9] flex items-center justify-center shrink-0 mt-0.5">
+                    <Zap size={17} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#0F172A]">
+                      Free Hook & Script Concept
+                    </h3>
+                    <p className="text-xs text-slate-500 leading-relaxed mt-0.5">
+                      Receive 3 custom ad hook angles tailored to your target audience before production starts.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                  <div className="w-9 h-9 rounded-xl bg-indigo-50 text-[#5B4FE9] flex items-center justify-center shrink-0 mt-0.5">
+                    <Film size={17} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#0F172A]">
+                      48–72 Hr AI & 5–7 Day UGC Delivery
+                    </h3>
+                    <p className="text-xs text-slate-500 leading-relaxed mt-0.5">
+                      Ready-to-launch 9:16 vertical creatives with captions, B-roll, and multiple CTA cuts.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                  <div className="w-9 h-9 rounded-xl bg-indigo-50 text-[#5B4FE9] flex items-center justify-center shrink-0 mt-0.5">
+                    <ShieldCheck size={17} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#0F172A]">
+                      Full Paid-Ad Commercial Rights
+                    </h3>
+                    <p className="text-xs text-slate-500 leading-relaxed mt-0.5">
+                      Unrestricted usage across Meta Ads, YouTube Shorts, Instagram Reels, and landing pages.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT COLUMN: QUOTE FORM */}
+            <div className="lg:col-span-7">
+              <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
+                <div className="mb-6">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
+                    Get Your Custom Video Quote
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Fill in a few details and our team will get back to you within 24 hours.
+                  </p>
+                </div>
+
+                <form onSubmit={handleFormSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                        Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Your full name"
+                        value={formData.name}
+                        onChange={(e) =>
+                          setFormData({ ...formData, name: e.target.value })
+                        }
+                        className="w-full px-4 py-3 rounded-xl bg-[#FAFBFD] border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#5B4FE9] focus:bg-white transition"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                        Company Name
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Your brand or company"
+                        value={formData.company}
+                        onChange={(e) =>
+                          setFormData({ ...formData, company: e.target.value })
+                        }
+                        className="w-full px-4 py-3 rounded-xl bg-[#FAFBFD] border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#5B4FE9] focus:bg-white transition"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                        Phone Number *
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="+91 98765 43210"
+                        value={formData.phone}
+                        onChange={(e) =>
+                          setFormData({ ...formData, phone: e.target.value })
+                        }
+                        className="w-full px-4 py-3 rounded-xl bg-[#FAFBFD] border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#5B4FE9] focus:bg-white transition"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                        Email *
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        placeholder="you@company.com"
+                        value={formData.email}
+                        onChange={(e) =>
+                          setFormData({ ...formData, email: e.target.value })
+                        }
+                        className="w-full px-4 py-3 rounded-xl bg-[#FAFBFD] border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#5B4FE9] focus:bg-white transition"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                      Industry / Category
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. D2C Skincare, Real Estate, EdTech"
+                      value={formData.industry}
+                      onChange={(e) =>
+                        setFormData({ ...formData, industry: e.target.value })
+                      }
+                      className="w-full px-4 py-3 rounded-xl bg-[#FAFBFD] border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#5B4FE9] focus:bg-white transition"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                        What do you need? *
+                      </label>
+                      <select
+                        required
+                        value={formData.requirement}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            requirement: e.target.value,
+                          })
+                        }
+                        className={`w-full px-4 py-3 rounded-xl bg-[#FAFBFD] border border-slate-200 text-sm focus:outline-none focus:border-[#5B4FE9] focus:bg-white transition ${
+                          formData.requirement === ""
+                            ? "text-slate-400"
+                            : "text-slate-900"
+                        }`}
+                      >
+                        <option value="" disabled>
+                          Select an option
+                        </option>
+                        <option value="Both Human UGC & AI Videos" className="text-slate-900">
+                          Both Human UGC & AI Videos
+                        </option>
+                        <option value="Human UGC Videos Only" className="text-slate-900">
+                          Human UGC Videos Only
+                        </option>
+                        <option value="AI Video Content Only" className="text-slate-900">
+                          AI Video Content Only
+                        </option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                        Select a package *
+                      </label>
+                      <select
+                        required
+                        value={formData.packageType}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            packageType: e.target.value,
+                          })
+                        }
+                        className={`w-full px-4 py-3 rounded-xl bg-[#FAFBFD] border border-slate-200 text-sm focus:outline-none focus:border-[#5B4FE9] focus:bg-white transition ${
+                          formData.packageType === ""
+                            ? "text-slate-400"
+                            : "text-slate-900"
+                        }`}
+                      >
+                        <option value="" disabled>
+                          Select an option
+                        </option>
+                        <option value="Starter Pack (5-10 Videos)" className="text-slate-900">
+                          Starter Pack (5-10 Videos)
+                        </option>
+                        <option value="Growth Pack (15-25 Videos)" className="text-slate-900">
+                          Growth Pack (15-25 Videos)
+                        </option>
+                        <option value="Scale Retainer (30+ Videos / Month)" className="text-slate-900">
+                          Scale Retainer (30+ Videos / Month)
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full mt-2 py-3.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 hover:opacity-95 transition active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
+                  >
+                    <span>Get My Quote</span>
+                    <ArrowRight size={16} />
+                  </button>
+                </form>
+              </div>
             </div>
           </div>
         </section>

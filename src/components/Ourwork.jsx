@@ -16,6 +16,9 @@ const workItems = [
     url: '/industries/real-estate-and-construction',
     type: 'image',
     title: 'Real Estate & Construction',
+    subtitle: 'Architectural Storytelling & Lead Funnels',
+    description:
+      'Transforming residential and commercial developments into high-trust digital destinations with interactive project showcases, virtual walkthroughs, and conversion-engineered buyer journeys.',
     tags: 'WEB • DESIGN • DEVELOPMENT • ANIMATION',
     src: 'new-images/realestate-feature-image.jpg',
   },
@@ -25,6 +28,9 @@ const workItems = [
     url: '/industries/e-commerce-and-d2c-brands',
     type: 'image',
     title: 'E-Commerce & D2C Brands',
+    subtitle: 'High-Converting Storefronts & Brand Scaling',
+    description:
+      'Building fast, visually distinct online stores and product launch experiences designed to turn casual browsers into loyal repeat customers.',
     tags: 'WEB • DESIGN • DEVELOPMENT • ANIMATION',
     src: 'new-images/product-feature-image.jpg',
   },
@@ -34,8 +40,11 @@ const workItems = [
     url: '/industries/healthcare-and-hospitals',
     type: 'image',
     title: 'Healthcare & Hospitals',
+    subtitle: 'Patient-First Digital Ecosystems',
+    description:
+      'Creating accessible, credible healthcare platforms with seamless appointment booking, clear department navigation, and human-centered brand communication.',
     tags: 'WEB • DESIGN • DEVELOPMENT • ANIMATION',
-    src: 'new-images/marketing-feature-image.jpg',
+    src: 'new-images/healthcare-hospitality.png',
   },
   {
     id: 4,
@@ -43,6 +52,9 @@ const workItems = [
     url: '/industries/education-and-edtech',
     type: 'image',
     title: 'Education & EdTech',
+    subtitle: 'Modern Campuses & Admissions Growth',
+    description:
+      'Helping schools, universities, and learning platforms tell their story with clarity while streamlining student inquiries and admission funnels.',
     tags: 'WEB • DESIGN • DEVELOPMENT • ANIMATION',
     src: 'new-images/education-feature-image.webp',
   },
@@ -52,6 +64,9 @@ const workItems = [
     url: '/industries/hotels-and-travels',
     title: 'Hotels & Travels',
     type: 'image',
+    subtitle: 'Immersive Hospitality & Direct Bookings',
+    description:
+      'Capturing the atmosphere of luxury stays, resorts, and travel experiences through cinematic visuals and friction-free direct booking flows.',
     tags: 'WEB • DESIGN • DEVELOPMENT • ANIMATION',
     src: 'new-images/hotels-and-travels.webp',
   },
@@ -61,6 +76,9 @@ const workItems = [
     url: '/industries/beauty-wellness-and-personal-care',
     type: 'image',
     title: 'Beauty, Wellness & Personal Care',
+    subtitle: 'Aesthetic Identities & Lifestyle Campaigns',
+    description:
+      'Crafting sensorial digital experiences, editorial product showcases, and high-engagement brand worlds for modern beauty and wellness labels.',
     tags: 'WEB • DESIGN • DEVELOPMENT • ANIMATION',
     src: 'new-images/beauty-wellness-and-personal-care.webp',
   },
@@ -68,6 +86,7 @@ const workItems = [
 
 function WorkCard({ item, index, total }) {
   const cardRef = useRef(null);
+  const mediaBoxRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
 
   // Scroll entrance animation
@@ -82,8 +101,8 @@ function WorkCard({ item, index, total }) {
     restDelta: 0.001,
   });
 
-  const cardY = useTransform(smoothProgress, [0, 1], [90, 0]);
-  const cardScale = useTransform(smoothProgress, [0, 1], [0.93, 1]);
+  const cardY = useTransform(smoothProgress, [0, 1], [70, 0]);
+  const cardScale = useTransform(smoothProgress, [0, 1], [0.95, 1]);
   const cardOpacity = useTransform(smoothProgress, [0, 0.25, 1], [0.25, 0.9, 1]);
 
   // Mouse parallax & floating cursor tracking
@@ -97,12 +116,12 @@ function WorkCard({ item, index, total }) {
   const smoothCursorX = useSpring(cursorX, { stiffness: 250, damping: 25 });
   const smoothCursorY = useSpring(cursorY, { stiffness: 250, damping: 25 });
 
-  const imageX = useTransform(mouseX, [-0.5, 0.5], [-22, 22]);
-  const imageY = useTransform(mouseY, [-0.5, 0.5], [-22, 22]);
+  const imageX = useTransform(mouseX, [-0.5, 0.5], [-18, 18]);
+  const imageY = useTransform(mouseY, [-0.5, 0.5], [-18, 18]);
 
   const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
+    if (!mediaBoxRef.current) return;
+    const rect = mediaBoxRef.current.getBoundingClientRect();
     const width = rect.width;
     const height = rect.height;
 
@@ -132,121 +151,140 @@ function WorkCard({ item, index, total }) {
   const formattedTotal = String(total).padStart(2, '0');
 
   return (
-    <article
+    <motion.article
       ref={cardRef}
-      className="w-full col-span-1"
-      onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      style={{
+        y: cardY,
+        scale: cardScale,
+        opacity: cardOpacity,
+      }}
+      className="w-full will-change-transform pb-10 sm:pb-14 border-b border-slate-200/80 last:border-b-0 last:pb-0"
     >
-      <Link
-        to={item.url || `/industries/${item.slug}`}
-        aria-label={`Explore ${item.title}`}
-        className="block group will-change-transform no-underline focus:outline-none focus-visible:ring-4 focus-visible:ring-[#38bdf8] rounded-2xl sm:rounded-[32px]"
-      >
-        <motion.div
-          style={{
-            y: cardY,
-            scale: cardScale,
-            opacity: cardOpacity,
-          }}
-          className="w-full will-change-transform rounded-2xl sm:rounded-[32px]"
-        > 
-          <div className="relative w-full rounded-2xl sm:rounded-[32px] overflow-hidden h-[44vh] sm:h-[56vh] md:h-[72vh]  border transition-all duration-500">
-          
-            {/* Parallax Media Wrapper */}
-            <motion.div
-              style={{
-                x: imageX,
-                y: imageY,
-              }}
-              className="absolute -inset-3 sm:-inset-[28px] w-[calc(100%+24px)] sm:w-[calc(100%+56px)] h-[calc(100%+24px)] sm:h-[calc(100%+56px)] will-change-transform scale-105 group-hover:scale-110 transition-transform duration-700 ease-out pointer-events-none"
-            >
-              {item.type === 'video' ? (
-                <video
-                  src={item.src}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover object-center select-none"
-                />
-              ) : (
-                <img
-                  src={item.src}
-                  alt={item.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-center select-none"
-                />
-              )}
-            </motion.div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+        
+        {/* ================= LEFT: COMPACT IMAGE CARD ================= */}
+        <div
+          ref={mediaBoxRef}
+          onMouseMove={handleMouseMove}
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          className="lg:col-span-7 w-full"
+        >
+          <Link
+            to={item.url || `/industries/${item.slug}`}
+            aria-label={`Explore ${item.title}`}
+            className="block group no-underline focus:outline-none focus-visible:ring-4 focus-visible:ring-[#38bdf8] rounded-2xl sm:rounded-[28px]"
+          >
+            <div className="relative w-full rounded-2xl sm:rounded-[28px] overflow-hidden h-[32vh] sm:h-[42vh] md:h-[46vh] xl:h-[50vh] border border-slate-200/80 shadow-sm transition-all duration-500">
+              {/* Parallax Media Wrapper */}
+              <motion.div
+                style={{
+                  x: imageX,
+                  y: imageY,
+                }}
+                className="absolute -inset-3 sm:-inset-[24px] w-[calc(100%+24px)] sm:w-[calc(100%+48px)] h-[calc(100%+24px)] sm:h-[calc(100%+48px)] will-change-transform scale-105 group-hover:scale-110 transition-transform duration-700 ease-out pointer-events-none"
+              >
+                {item.type === 'video' ? (
+                  <video
+                    src={item.src}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover object-center select-none"
+                  />
+                ) : (
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center select-none"
+                  />
+                )}
+              </motion.div>
 
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-slate-950/25 pointer-events-none transition-opacity duration-500" />
-            <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#38bdf8]/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/15 to-slate-950/20 pointer-events-none transition-opacity duration-500" />
+              <div className="absolute -top-28 -right-28 w-80 h-80 bg-[#38bdf8]/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
-            {/* Floating Magnetic Cursor Badge */}
-            <motion.div
-              style={{
-                x: smoothCursorX,
-                y: smoothCursorY,
-              }}
-              animate={{
-                scale: isHovered ? 1 : 0,
-                opacity: isHovered ? 1 : 0,
-              }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="hidden lg:flex fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none items-center gap-1.5 px-4 py-2 rounded-full bg-[#38bdf8] text-slate-950 text-[11px] tracking-[0.18em] uppercase"
-            >
-              <span>Explore</span>
-              <LuArrowUpRight className="text-sm stroke-[2.5]" />
-            </motion.div>
+              {/* Floating Magnetic Cursor Badge */}
+              <motion.div
+                style={{
+                  x: smoothCursorX,
+                  y: smoothCursorY,
+                }}
+                animate={{
+                  scale: isHovered ? 1 : 0,
+                  opacity: isHovered ? 1 : 0,
+                }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                className="hidden lg:flex absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none items-center gap-1.5 px-4 py-2 rounded-full bg-[#38bdf8] text-slate-950 text-[11px] font-semibold tracking-[0.18em] uppercase shadow-lg"
+              >
+                <span>Explore</span>
+                <LuArrowUpRight className="text-sm stroke-[2.5]" />
+              </motion.div>
 
-            <div className="relative z-10 w-full h-full p-5 sm:p-8 md:p-12 flex flex-col justify-between pointer-events-none font-avant">
-
-              <div className="flex items-start justify-between gap-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-white text-xs sm:text-sm font-medium tracking-widest">
-                  <span className="text-[#38bdf8]">{formattedIndex}</span>
-                  <span className="text-white/40">/</span>
-                  <span className="text-white/70">{formattedTotal}</span>
-                </div>
-
-                <div className="hidden sm:flex flex-wrap justify-end gap-1.5 max-w-md">
-                  {tagList.map((tag, idx) => (
-                    <span
-                      key={idx}
-                      className="px-3 py-1 rounded-full text-[10px] md:text-[11px] tracking-[0.14em] uppercase text-white/90 bg-slate-950/40 backdrop-blur-md border border-white/10 group-hover:border-[#38bdf8]/40 group-hover:bg-slate-950/65 transition-all duration-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div> 
-              <div className="w-full flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pt-6 border-t border-white/15 group-hover:border-white/30 transition-colors duration-500">
-                <div className="max-w-2xl">
-                  <p className="sm:hidden text-[10px] tracking-[0.16em] text-[#38bdf8] uppercase mb-1.5 line-clamp-1">
-                    {item.tags}
-                  </p>
-
-                  <h3 className="text-2xl sm:text-2xl md:text-3xl lg:text-4xl text-white tracking-normal leading-[1.08] group-hover:translate-x-1.5 transition-transform duration-400 ease-out">
-                    {item.title}
-                  </h3>
-                </div>
-
-                <div className="flex items-center justify-between md:justify-end gap-3 shrink-0">
-                  <span className="text-xs sm:text-sm uppercase tracking-[0.2em] text-white/80 group-hover:text-[#38bdf8] transition-colors duration-300">
-                    View Industry
-                  </span>
-                  <span className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 group-hover:bg-[#38bdf8] group-hover:border-[#38bdf8] text-white group-hover:text-slate-950 flex items-center justify-center text-lg sm:text-2xl transition-all duration-300 ease-out group-hover:scale-105">
-                    <LuArrowRight className="group-hover:translate-x-0.5 transition-transform duration-300" />
-                  </span>
+              {/* Top Index Pill inside Image */}
+              <div className="relative z-10 w-full h-full p-4 sm:p-6 md:p-8 flex flex-col justify-between pointer-events-none font-avant">
+                <div className="flex items-start justify-between">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/45 backdrop-blur-md border border-white/15 text-white text-xs sm:text-sm font-medium tracking-widest">
+                    <span className="text-[#38bdf8]">{formattedIndex}</span>
+                    <span className="text-white/40">/</span>
+                    <span className="text-white/80">{formattedTotal}</span>
+                  </div>
                 </div>
               </div>
-
             </div>
+          </Link>
+        </div>
+
+        {/* ================= RIGHT: CATEGORY TEXT & DETAILS ================= */}
+        <div className="lg:col-span-5 flex flex-col justify-center space-y-4 sm:space-y-5 font-avant">
+          {/* Category Subtitle */}
+          <div className="inline-flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#0d6efd]" />
+            <span className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#0d6efd]">
+              {item.subtitle}
+            </span>
           </div>
-        </motion.div>
-      </Link>
-    </article>
+
+          {/* Category Heading */}
+          <h3 className="text-2xl sm:text-3xl md:text-4xl font-normal text-slate-900 tracking-tight leading-[1.15]">
+            {item.title}
+          </h3>
+
+          {/* Category Description */}
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+            {item.description}
+          </p>
+
+          {/* Service Tags */}
+          <div className="flex flex-wrap gap-2 pt-1">
+            {tagList.map((tag, idx) => (
+              <span
+                key={idx}
+                className="px-3 py-1 rounded-full text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-slate-600 bg-white border border-slate-200/90 font-medium"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          {/* Action Link */}
+          <div className="pt-2 sm:pt-3">
+            <Link
+              to={item.url || `/industries/${item.slug}`}
+              className="group inline-flex items-center gap-3 text-xs sm:text-sm font-normal uppercase tracking-[0.18em] text-slate-900 hover:text-[#0d6efd] transition-colors duration-300 no-underline"
+            >
+              <span>View Industry</span>
+              <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900 text-white group-hover:bg-[#0d6efd] flex items-center justify-center text-base sm:text-lg transition-all duration-300 group-hover:scale-105">
+                <LuArrowRight className="group-hover:translate-x-0.5 transition-transform duration-300" />
+              </span>
+            </Link>
+          </div>
+        </div>
+
+      </div>
+    </motion.article>
   );
 }
 
@@ -256,7 +294,7 @@ export default function OurWorkSection() {
       style={{ fontFamily: "'ITC Avant Garde Gothic', sans-serif" }}
       className="relative bg-[#fafbfc] py-16 sm:py-20 md:py-28 overflow-hidden font-avant"
     >
-      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-10 md:px-16 lg:px-20 font-avant"> 
+      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-10 md:px-16 lg:px-20 font-avant">
         <div className="w-full flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-10 pb-10 sm:pb-14 mb-10 sm:mb-16 border-b border-slate-200/80">
           <div>
             <div className="inline-flex items-center gap-2.5 mb-3 sm:mb-4">
@@ -265,7 +303,7 @@ export default function OurWorkSection() {
                 Sectors We Transform
               </span>
             </div>
-            <h2 className="text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-slate-900 leading-none">
+            <h2 className="text-4xl sm:text-6xl md:text-7xl font-[800] tracking-tight text-slate-900 leading-none">
               Our Industries
             </h2>
           </div>
@@ -275,9 +313,9 @@ export default function OurWorkSection() {
               A selection of immersive digital experiences created for ambitious brands and forward thinking teams.
             </p>
           </div>
-        </div> 
+        </div>
 
-        <div className="grid grid-cols-1 gap-y-10 sm:gap-y-16 md:gap-y-24 items-start">
+        <div className="grid grid-cols-1 gap-y-10 sm:gap-y-14 md:gap-y-16 items-start">
           {workItems.map((item, index) => (
             <WorkCard
               key={item.id}
@@ -287,7 +325,6 @@ export default function OurWorkSection() {
             />
           ))}
         </div>
-
       </div>
     </section>
   );

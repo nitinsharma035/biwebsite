@@ -37,43 +37,26 @@ export default function Footer() {
         style={{   
           fontFamily: "'ITC Avant Garde Gothic', sans-serif" 
         }} 
-        className="relative text-white overflow-hidden font-avant"
+        className="relative bg-[#003142] text-white overflow-hidden font-avant"
       >  
-        {/* ================= RESPONSIVE BACKGROUND IMAGE ================= */}
-        <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden"> 
-          <picture className="w-full h-full">
-            {/* Desktop Screen Image (768px and above) */}
-            <source
-              media="(min-width: 768px)"
-              srcSet="/new-images/footer-background.png" 
-            />
-            {/* Mobile Screen Image */}
-            <img
-              src="/new-images/footer-background-mobile.png" 
-              alt="Creative Line Art Pattern"
-              className="w-full h-full object-cover object-center select-none pointer-events-none"
-            />
-          </picture>
-        </div> 
-
         {/* ================= MAIN CONTENT ================= */}
         <div className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-8 md:px-20 pt-20 pb-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-14 pb-16 border-b border-white/10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-14 pb-16 border-b border-white/15">
             
             {/* Col 1: Brand Info & Partner Badges */}
             <div className="lg:col-span-4 space-y-7">
               <div className="flex items-center">
                 <img src="/new-images/logo.webp" alt="Being Ingenious Logo" className="w-20 h-20 sm:w-20 sm:h-20 object-contain" />
               </div> 
-              <p className="text-xs sm:text-sm text-[#000] font-normal leading-relaxed max-w-sm">
+              <p className="text-xs sm:text-sm text-white/80 font-normal leading-relaxed max-w-sm">
                 The word digital is constantly changing the way people think. with continuous advancements in digital technologies and media, it is far more important to think big about anything and everything you choose.
               </p> 
               <div className="flex items-center gap-4 pt-2">
-                <div className="w-32 h-20 rounded-xl marker:flex flex-col items-center justify-center text-center">
+                <div className="w-32 h-16 rounded-xl bg-white/95 px-3 py-2 flex flex-col items-center justify-center text-center shadow-sm">
                   <img src="/new-images/google.webp" alt="Google Ads Certified Badge" className="w-full h-full object-contain" /> 
                 </div>
 
-                <div className="w-32 h-20 rounded-xl flex flex-col items-center justify-center text-center ">
+                <div className="w-32 h-16 rounded-xl bg-white/95 px-3 py-2 flex flex-col items-center justify-center text-center shadow-sm">
                   <img src="/new-images/meta.webp" alt="Meta Certified Badge" className="w-full h-full object-contain" />
                 </div>
               </div>
@@ -82,32 +65,32 @@ export default function Footer() {
             {/* Col 2 & 3: COMPANY & OUR SERVICES */}
             <div className="col-span-1 md:col-span-2 lg:col-span-5 grid grid-cols-2 gap-6 sm:gap-8"> 
               <div className="space-y-6">
-                <h4 className="text-sm font-bold tracking-wider text-[#124e98] capitalize">
+                <h4 className="text-sm font-bold tracking-wider text-[#fff] uppercase">
                   COMPANY
                 </h4>
-                <ul className="space-y-4 text-xs sm:text-sm font-normal text-[#000] p-0 list-none">
+                <ul className="space-y-4 text-xs sm:text-sm font-normal text-white/80 p-0 list-none">
                   <li>
-                    <Link to="/about" className="hover:text-blue-500 transition-colors capitalize tracking-wider no-underline">
+                    <Link to="/about" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
                       About
                     </Link>
                   </li>
                   <li>
-                    <Link to="/services" className="hover:text-blue-500 transition-colors capitalize tracking-wider no-underline">
+                    <Link to="/services" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
                       Services
                     </Link>
                   </li>
                   <li>
-                    <Link to="/portfolio" className="hover:text-blue-500 transition-colors capitalize tracking-wider no-underline">
+                    <Link to="/portfolio" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
                       Portfolio
                     </Link>
                   </li>
                   <li>
-                    <Link to="/career" className="hover:text-blue-500 transition-colors capitalize tracking-wider no-underline">
+                    <Link to="/career" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
                       Career
                     </Link>
                   </li>
                   <li>
-                    <Link to="/contact" className="hover:text-blue-500 transition-colors capitalize tracking-wider no-underline">
+                    <Link to="/contact" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
                       Contact
                     </Link>
                   </li>
@@ -115,32 +98,32 @@ export default function Footer() {
               </div> 
 
               <div className="space-y-6">
-                <h4 className="text-sm font-bold tracking-wider text-[#124e98] capitalize">
+                <h4 className="text-sm font-bold tracking-wider text-[#fff] uppercase">
                   OUR SERVICES
                 </h4>
-                <ul className="space-y-4 text-xs sm:text-sm font-normal text-[#000] p-0 list-none">
+                <ul className="space-y-4 text-xs sm:text-sm font-normal text-white/80 p-0 list-none">
                   <li>
-                    <Link to="/services/branding-strategy" className="hover:text-blue-500 transition-colors capitalize tracking-wider no-underline">
+                    <Link to="/services/branding-strategy" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
                       Branding & Strategy
                     </Link>
                   </li>
                   <li>
-                    <Link to="/services/social-media-marketing" className="hover:text-blue-500 transition-colors capitalize tracking-wider no-underline">
+                    <Link to="/services/social-media-marketing" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
                       Social Media Marketing
                     </Link>
                   </li>
                   <li>
-                    <Link to="/services/performance-marketing" className="hover:text-blue-500 transition-colors capitalize tracking-wider no-underline">
+                    <Link to="/services/performance-marketing" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
                       Performance Marketing
                     </Link>
                   </li>
                   <li>
-                    <Link to="/services/website-technology" className="hover:text-blue-500 transition-colors capitalize tracking-wider no-underline">
+                    <Link to="/services/website-technology" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
                       Website & Technology
                     </Link>
                   </li>
                   <li>
-                    <Link to="/services/public-relations-media" className="hover:text-blue-500 transition-colors capitalize tracking-wider no-underline">
+                    <Link to="/services/public-relations-media" className="hover:text-[#38bdf8] transition-colors capitalize tracking-wider no-underline">
                       Public Relations & Media
                     </Link>
                   </li>
@@ -150,34 +133,34 @@ export default function Footer() {
 
             {/* Col 4: REACH US */}
             <div className="lg:col-span-3 space-y-6">
-              <h4 className="text-sm font-bold tracking-wider text-[#124e98] capitalize">
+              <h4 className="text-sm font-bold tracking-wider text-[#fff] capitalize">
                 Being Ingenious Media Pvt. Ltd.
               </h4>
               
-              <div className="space-y-4 text-xs sm:text-sm font-normal text-[#000] leading-relaxed">
+              <div className="space-y-4 text-xs sm:text-sm font-normal text-white/80 leading-relaxed">
                 <div className="flex items-start gap-3">
-                  <LuMapPin className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
+                  <LuMapPin className="w-5 h-5 text-[#38bdf8] shrink-0 mt-0.5" />
                   <p className="capitalize tracking-wider">
                     Office no. 815, platinum tower, badshahpur sohna rd, malibu town, sector 47, gurugram, haryana 122018
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <LuPhone className="w-4 h-4 text-blue-500 shrink-0" />
-                  <a href="tel:+911244917817" className="hover:text-blue-500 transition-colors text-[#000] no-underline">
+                  <LuPhone className="w-4 h-4 text-[#38bdf8] shrink-0" />
+                  <a href="tel:+911244917817" className="hover:text-[#38bdf8] transition-colors text-white/80 no-underline">
                     +91 1244917817
                   </a>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <LuPhone className="w-4 h-4 text-blue-500 shrink-0" />
-                  <a href="tel:+918527840856" className="hover:text-blue-500 transition-colors text-[#000] no-underline">
+                  <LuPhone className="w-4 h-4 text-[#38bdf8] shrink-0" />
+                  <a href="tel:+918527840856" className="hover:text-[#38bdf8] transition-colors text-white/80 no-underline">
                     +91 8527840856
                   </a>
                 </div>
                 
                 <div className="flex items-center gap-3">
-                  <LuMail className="w-4 h-4 text-blue-500 shrink-0" />
-                  <a href="mailto:marketing@beingingenious.in" className="hover:text-blue-500 transition-colors text-[#000] capitalize tracking-wider no-underline">
+                  <LuMail className="w-4 h-4 text-[#38bdf8] shrink-0" />
+                  <a href="mailto:marketing@beingingenious.in" className="hover:text-[#38bdf8] transition-colors text-white/80 lowercase tracking-wider no-underline">
                     marketing@beingingenious.in
                   </a>
                 </div>
@@ -187,16 +170,16 @@ export default function Footer() {
           </div> 
 
           {/* Bottom Bar */}
-          <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs tracking-wider capitalize text-[#000] font-normal">
+          <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs tracking-wider capitalize text-white/70 font-normal">
             <p>
               &copy; 2026 Being Ingenious. All rights reserved.
             </p>
 
             <div className="flex items-center gap-8">
-              <Link to="/terms-and-conditions" className="hover:text-blue-500 transition-colors no-underline">
+              <Link to="/terms-and-conditions" className="hover:text-[#38bdf8] transition-colors no-underline">
                 Terms & Conditions
               </Link>
-              <Link to="/privacy-policy" className="hover:text-blue-500 transition-colors no-underline">
+              <Link to="/privacy-policy" className="hover:text-[#38bdf8] transition-colors no-underline">
                 Privacy Policy
               </Link>
             </div>

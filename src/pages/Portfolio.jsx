@@ -315,7 +315,7 @@ function StackSpread({
           style={{ opacity: copyOpacity, scale: noScale ? 1 : copyScale }}
         >
           <h2
-            className="w-full whitespace-pre-line text-[4.5vw] font-normal leading-none tracking-tight max-md:text-[10vw]"
+            className="w-full whitespace-pre-line text-[4.5vw] font-bold leading-none tracking-tight max-md:text-[10vw]"
             style={{ color: textColor }}
           >
             Design
@@ -411,7 +411,7 @@ const workItems = [
     type: 'image',
     title: 'Healthcare & Hospitals',
     tags: 'CONCEPT • WEB • DESIGN • DEVELOPMENT • 3D • ANIMATION',
-    src: 'new-images/marketing-feature-image.jpg',
+    src: 'new-images/healthcare-hospitality.png',
   },
   {
     id: 4,
@@ -511,7 +511,7 @@ function WorkCard({ item }) {
                 <LuArrowRight />
               </span>
 
-              <h3 className="text-xl sm:text-3xl lg:text-4xl font-normal text-[#003142] tracking-tight group-hover:text-[#0A95DC] md:group-hover:translate-x-1.5 transition-all duration-300">
+              <h3 className="text-xl sm:text-3xl lg:text-4xl font-bold text-[#003142] tracking-tight group-hover:text-[#0A95DC] md:group-hover:translate-x-1.5 transition-all duration-300">
                 {item.title}
               </h3>
             </div>
@@ -546,7 +546,7 @@ export default function PortfolioPage() {
               <span className="text-[11px] uppercase tracking-[0.25em] text-[#0A95DC] font-semibold block mb-2">
                 Selected Projects
               </span>
-              <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight text-[#003142] leading-tight">
+              <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#003142] leading-tight">
                 Featured Work
               </h2>
             </div>

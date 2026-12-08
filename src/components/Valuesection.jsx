@@ -9,37 +9,37 @@ const coreValues = [
     id: 1,
     title: "On Time Delivery",
     desc: "We commit to delivering every project with consistency, discipline, and respect for timelines.",
-    icon: <Timer className="text-[#0A95DC]" size={20} />,
+    icon: <Timer className="text-[#0A95DC]" size={28} strokeWidth={1.8} />,
   },
   {
     id: 2,
     title: "Creativity That Inspires",
     desc: "We craft ideas that break monotony, spark emotion, and make brands truly unforgettable.",
-    icon: <BrainCircuit className="text-[#830FBC]" size={20} />,
+    icon: <BrainCircuit className="text-[#830FBC]" size={28} strokeWidth={1.8} />,
   },
   {
     id: 3,
     title: "Transparency & Honesty",
     desc: "Clear communication, real expectations, and complete project clarity-no surprises, ever.",
-    icon: <Handshake className="text-[#055e87]" size={20} />,
+    icon: <Handshake className="text-[#055e87]" size={28} strokeWidth={1.8} />,
   },
   {
     id: 4,
     title: "Innovation Driven",
     desc: "We stay ahead with modern strategies, tools, and trends to keep your brand future-ready.",
-    icon: <MonitorCog className="text-[#830FBC]" size={20} />,
+    icon: <MonitorCog className="text-[#830FBC]" size={28} strokeWidth={1.8} />,
   },
   {
     id: 5,
     title: "Quality Without Compromise",
     desc: "Every detail matters. Every deliverable is refined, polished, and built to create impact.",
-    icon: <ShieldCheck className="text-[#0086cb]" size={20} />,
+    icon: <ShieldCheck className="text-[#0086cb]" size={28} strokeWidth={1.8} />,
   },
   {
     id: 6,
     title: "Client-First Approach",
     desc: "Your goals shape our direction. We listen, collaborate, and build solutions that drive real results.",
-    icon: <HandHeart className="text-[#01b0c9]" size={20} />,
+    icon: <HandHeart className="text-[#01b0c9]" size={28} strokeWidth={1.8} />,
   },
 ];
 
@@ -222,7 +222,7 @@ export default function Valuesection() {
                 </span>
               </div>
 
-              <h2 className="text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-[#003142] leading-[1.02] text-center lg:text-left">
+              <h2 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#003142] leading-[1.02] text-center lg:text-left">
                 What <br className="hidden lg:block" />
                 Drives Us.
               </h2>
@@ -253,7 +253,7 @@ export default function Valuesection() {
                 key={val.id}
                 className="p-8 sm:p-10 border-r border-b border-slate-100 flex flex-col items-center text-center sm:items-start sm:text-left space-y-4 group hover:bg-slate-50/50 transition-colors duration-300"
               >
-                <div className="w-11 h-11 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center group-hover:scale-110 group-hover:bg-white group-hover:shadow-sm transition-all duration-300">
+                <div className="w-14 h-14 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center group-hover:scale-110 group-hover:bg-white group-hover:shadow-sm transition-all duration-300">
                   {val.icon}
                 </div>
 

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'framer-motion';
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
@@ -28,9 +28,9 @@ const CHAPTERS = [
     detail: '2019 · Our story begins in Gurugram, with a belief in purposeful creativity.',
   },
   {
-    year: 'Ideas',
+    year: '2023',
     chapter: 'CREATIVITY MEETS STRATEGY.',
-    detail: 'Our approach · Clear thinking, distinctive design and disciplined execution work together.',
+    detail: '2023 · Clear thinking, distinctive design and disciplined execution work together.',
   },
   {
     year: 'Today',
@@ -62,6 +62,23 @@ export default function AboutSection() {
   const [activeTrust, setActiveTrust] = useState(0);
   const [activeBadge, setActiveBadge] = useState(0);
   const [activeSector, setActiveSector] = useState(0);
+ 
+  useEffect(() => {
+    const journeyTimer = setInterval(() => {
+      setJourneyStep((prev) => (prev + 1) % CHAPTERS.length);
+    }, 3000);
+
+    return () => clearInterval(journeyTimer);
+  }, [journeyStep]);
+
+  // Auto-change Card 3 (Certificates) every 3 seconds
+  useEffect(() => {
+    const badgeTimer = setInterval(() => {
+      setActiveBadge((prev) => (prev + 1) % BADGES.length);
+    }, 3000);
+
+    return () => clearInterval(badgeTimer);
+  }, [activeBadge]);
 
   // Framer Motion Scroll & Spring Setup
   const { scrollYProgress } = useScroll({
@@ -171,7 +188,7 @@ export default function AboutSection() {
                   onPointerMove={handlePointerMove}
                   className="lg:col-span-6 h-[190px] sm:h-[260px] md:min-h-[360px] rounded-xl sm:rounded-2xl p-3 sm:p-5 md:p-6 relative overflow-hidden flex flex-col justify-between text-white select-none shadow-inner bg-cover bg-center bg-no-repeat"
                   style={{
-                    backgroundImage: `radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 50%), linear-gradient(135deg, rgba(8, 115, 182, 0.55), rgba(6, 69, 119, 0.65)), url('${CARD_BACKGROUNDS.journey}')`
+                    backgroundImage: `radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 50%), linear-gradient(135deg,#0873b6,#064577), url('${CARD_BACKGROUNDS.journey}')`
                   }}
                 >
                   <div className="flex justify-between items-center text-[10px] sm:text-xs tracking-wider font-bold text-sky-100 z-10 drop-shadow">
@@ -210,9 +227,27 @@ export default function AboutSection() {
                       aria-label="Explore our journey"
                     />
                     <div className="flex justify-between text-[9px] sm:text-[11px] text-sky-100 font-medium mt-1 md:mt-2 drop-shadow">
-                      <span>2019</span>
-                      <span>Our approach</span>
-                      <span>Today</span>
+                      <button
+                        type="button"
+                        onClick={() => setJourneyStep(0)}
+                        className={`cursor-pointer transition-opacity ${journeyStep === 0 ? 'font-bold text-white opacity-100' : 'opacity-75 hover:opacity-100'}`}
+                      >
+                        2019
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setJourneyStep(1)}
+                        className={`cursor-pointer transition-opacity ${journeyStep === 1 ? 'font-bold text-white opacity-100' : 'opacity-75 hover:opacity-100'}`}
+                      >
+                        2023
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setJourneyStep(2)}
+                        className={`cursor-pointer transition-opacity ${journeyStep === 2 ? 'font-bold text-white opacity-100' : 'opacity-75 hover:opacity-100'}`}
+                      >
+                        Today
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -255,7 +290,7 @@ export default function AboutSection() {
                   onPointerMove={handlePointerMove}
                   className="lg:col-span-6 h-[190px] sm:h-[260px] md:min-h-[360px] rounded-xl sm:rounded-2xl p-3 sm:p-5 md:p-6 relative overflow-hidden flex flex-col justify-between text-white shadow-inner bg-cover bg-center bg-no-repeat"
                   style={{
-                    backgroundImage: `radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 50%), linear-gradient(135deg, rgba(8, 115, 182, 0.55), rgba(6, 69, 119, 0.65)), url('${CARD_BACKGROUNDS.trust}')`
+                    backgroundImage: `radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 50%), linear-gradient(135deg,#0873b6,#064577), url('${CARD_BACKGROUNDS.trust}')`
                   }}
                 >
                   <div className="flex justify-between items-center text-[10px] sm:text-xs tracking-wider font-bold text-sky-100 z-10 drop-shadow">
@@ -344,7 +379,7 @@ export default function AboutSection() {
                   onPointerMove={handlePointerMove}
                   className="lg:col-span-6 h-[190px] sm:h-[260px] md:min-h-[360px] rounded-xl sm:rounded-2xl p-3 sm:p-5 md:p-6 relative overflow-hidden flex flex-col justify-between text-white shadow-inner bg-cover bg-center bg-no-repeat"
                   style={{
-                    backgroundImage: `radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 50%), linear-gradient(135deg, rgba(8, 115, 182, 0.55), rgba(6, 69, 119, 0.65)), url('${CARD_BACKGROUNDS.skills}')`
+                    backgroundImage: `radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 50%), linear-gradient(135deg,#0873b6,#064577), url('${CARD_BACKGROUNDS.skills}')`
                   }}
                 >
                   <div className="flex justify-between items-center text-[10px] sm:text-xs tracking-wider font-bold text-sky-100 z-10 drop-shadow">
@@ -451,7 +486,7 @@ export default function AboutSection() {
                   onPointerMove={handlePointerMove}
                   className="lg:col-span-6 h-[190px] sm:h-[260px] md:min-h-[360px] rounded-xl sm:rounded-2xl p-3 sm:p-5 md:p-6 relative overflow-hidden flex flex-col justify-between text-white shadow-inner bg-cover bg-center bg-no-repeat"
                   style={{
-                    backgroundImage: `radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 50%), linear-gradient(135deg, rgba(8, 115, 182, 0.55), rgba(6, 69, 119, 0.65)), url('${CARD_BACKGROUNDS.clients}')`
+                    backgroundImage: `radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 50%), linear-gradient(135deg,#0873b6,#064577), url('${CARD_BACKGROUNDS.clients}')`
                   }}
                 >
                   <div className="flex justify-between items-center text-[10px] sm:text-xs tracking-wider font-bold text-sky-100 z-10 drop-shadow">
@@ -467,9 +502,9 @@ export default function AboutSection() {
                       SATISFIED CLIENTS
                     </div>
                   </div>
+                </div>
 
-                   
-                </div> 
+                {/* Content Half */}
                 <div className="lg:col-span-6 bg-white p-4 sm:p-6 md:p-10 rounded-xl sm:rounded-2xl flex flex-col justify-center shadow-[0_5px_0_rgba(118,169,205,0.2)]">
                   <div className="text-[10px] sm:text-xs font-extrabold tracking-wider text-[#0577b8] uppercase mb-1 md:mb-2">
                     04 / Relationships that last

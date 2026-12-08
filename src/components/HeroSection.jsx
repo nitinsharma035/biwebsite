@@ -2,11 +2,11 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
 const wordVariants = {
-  hidden: { 
-    opacity: 0, 
-    y: 30, 
+  hidden: {
+    opacity: 0,
+    y: 30,
     filter: 'blur(10px)',
-    scale: 0.95 
+    scale: 0.95,
   },
   visible: (i) => ({
     opacity: 1,
@@ -23,37 +23,47 @@ const wordVariants = {
 
 export default function HeroSection() {
   const containerRef = useRef(null);
-  const centerCutoutImage = "/images/new-logo.png";
+  const centerCutoutImage = '/images/new-logo.png';
 
-  // ================= SCROLL TRACKING WITH SMOOTH REVERSE SPRING =================
+  // ================= SCROLL TRACKING WITH SMOOTH SPRING =================
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   });
 
+  // Stiffness kam ki hai taaki movement thodi heavy aur slow feel ho
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 85,
-    damping: 24,
+    stiffness: 55,
+    damping: 26,
     restDelta: 0.001,
   });
 
-  // Clamped transforms
-  const textOpacity = useTransform(smoothProgress, [0, 0.12], [1, 0], { clamp: true });
-  const textBlur = useTransform(smoothProgress, [0, 0.12], ['blur(0px)', 'blur(12px)'], { clamp: true });
-  const textScale = useTransform(smoothProgress, [0, 0.12], [1, 0.92], { clamp: true });
-  const textY = useTransform(smoothProgress, [0, 0.12], [0, -30], { clamp: true });
-  const textPointerEvents = useTransform(smoothProgress, (val) => (val > 0.12 ? 'none' : 'auto'));
+  // ================= SLOWED TRANSFORMS + HOLD ZONE (0.78 -> 1.0) =================
+  // 1. Mask fade-in aur multi-step slow zoom (end me aate-aate bahut slow settle hoga)
+  const maskOpacity = useTransform(smoothProgress, [0.03, 0.18], [0, 1], { clamp: true });
+  const imageCutoutScale = useTransform(
+    smoothProgress,
+    [0.05, 0.25, 0.5, 0.68],
+    [32, 10, 2.5, 1],
+    { clamp: true }
+  );
 
-  const imageCutoutScale = useTransform(smoothProgress, [0, 0.85], [1, 32], { clamp: true });
-  const imageOpacity = useTransform(smoothProgress, [0, 0.16], [1, 0], { clamp: true });
+  // 2. Center logo image dheere-dheere fade-in hogi
+  const imageOpacity = useTransform(smoothProgress, [0.48, 0.68], [0, 1], { clamp: true });
 
-  const maskOpacity = useTransform(smoothProgress, [0.65, 0.85], [1, 0], { clamp: true });
+  // 3. Text 0.78 par completely settle ho jayega; 0.78 se 1.0 tak section stuck/hold rahega
+  const textOpacity = useTransform(smoothProgress, [0.62, 0.78], [0, 1], { clamp: true });
+  const textBlur = useTransform(smoothProgress, [0.62, 0.78], ['blur(12px)', 'blur(0px)'], { clamp: true });
+  const textScale = useTransform(smoothProgress, [0.62, 0.78], [0.92, 1], { clamp: true });
+  const textY = useTransform(smoothProgress, [0.62, 0.78], [30, 0], { clamp: true });
+  const textPointerEvents = useTransform(smoothProgress, (val) => (val < 0.66 ? 'none' : 'auto'));
 
   return (
-    <div 
-      ref={containerRef} 
+    <div
+      ref={containerRef}
       style={{ fontFamily: "'ITC Avant Garde Gothic', sans-serif" }}
-      className="relative h-[250vh] bg-[#fafbfc] font-avant overflow-x-clip"
+      // Height 250vh -> 400vh ki hai taaki animation slow chale aur end me hold time mile
+      className="relative h-[400vh] bg-[#fafbfc] font-avant overflow-x-clip"
     >
       {/* Sticky Fullscreen Viewport */}
       <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden font-avant">
@@ -67,10 +77,7 @@ export default function HeroSection() {
             playsInline
             className="w-full h-full object-cover select-none pointer-events-none"
           >
-            <source
-              src="new-images/main-banner.mp4"
-              type="video/mp4"
-            />
+            <source src="new-images/main-banner.mp4" type="video/mp4" />
           </video>
         </div>
 
@@ -85,7 +92,7 @@ export default function HeroSection() {
             <defs>
               <mask id="image-knockout-mask">
                 <rect width="100%" height="100%" fill="white" />
-                
+
                 <motion.g
                   style={{
                     scale: imageCutoutScale,
@@ -105,7 +112,7 @@ export default function HeroSection() {
                     />
                   </g>
 
-                  {/* Mobile Cutout (Larger to match the bigger logo) */}
+                  {/* Mobile Cutout */}
                   <g className="block md:hidden">
                     <rect
                       x="50%"
@@ -130,7 +137,7 @@ export default function HeroSection() {
           </svg>
         </motion.div>
 
-        {/* ================= 3. CENTER IMAGE LAYER (Bigger on Mobile) ================= */}
+        {/* ================= 3. CENTER IMAGE LAYER ================= */}
         <div className="absolute inset-0 z-15 pointer-events-none flex items-center justify-center">
           <motion.div
             style={{
@@ -160,36 +167,10 @@ export default function HeroSection() {
           }}
           className="absolute inset-0 z-20 flex flex-col justify-between pt-20 sm:pt-24 md:pt-32 pb-8 sm:pb-12 md:pb-16 px-6 sm:px-10 md:px-16 max-w-7xl mx-auto will-change-transform font-avant pointer-events-none"
         >
-          {/* Top Bar Header */}
-          {/* <div className="flex justify-between items-center w-full font-avant">
-            <motion.div
-              custom={0}
-              variants={wordVariants}
-              initial="hidden"
-              animate="visible"
-              className="flex items-center gap-2 font-avant"
-            >
-              <span className="w-2.5 h-2.5 rounded-full bg-[#0d6efd] animate-pulse" />
-              <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-slate-600 font-avant">
-                Visual Showcase
-              </span>
-            </motion.div>
-
-            <motion.div
-              custom={1}
-              variants={wordVariants}
-              initial="hidden"
-              animate="visible"
-              className="text-slate-400 text-xs sm:text-base font-medium font-avant"
-            >
-              ✺ 2026 Edition
-            </motion.div>
-          </div> */}
-
-          {/* Typography Content Wrapper: Mobile me tight gap ke sath center align, Desktop me 2-col layout */}
+          {/* Typography Content Wrapper */}
           <div className="w-full flex-1 flex flex-col justify-center gap-16 sm:gap-4 md:gap-0 md:justify-center md:grid md:grid-cols-2 items-center pointer-events-auto my-auto font-avant">
             
-            {/* Top Text (Mobile: tightly placed above logo | Desktop: Left side) */}
+            {/* Top Text (Mobile: above logo | Desktop: Left side) */}
             <div className="text-center md:text-left font-avant -mb-1 sm:mb-0">
               <motion.span
                 custom={2}
@@ -211,10 +192,10 @@ export default function HeroSection() {
               </motion.h1>
             </div>
 
-            {/* Mobile Spacer (Allows the large B! logo to show in between with normal attached spacing) */}
+            {/* Mobile Spacer */}
             <div className="h-[270px] sm:h-[300px] w-full block md:hidden pointer-events-none" />
 
-            {/* Bottom Text (Mobile: tightly placed below logo | Desktop: Right side) */}
+            {/* Bottom Text (Mobile: below logo | Desktop: Right side) */}
             <div className="text-center md:text-right font-avant -mt-1 sm:mt-0">
               <motion.span
                 custom={4}
@@ -230,7 +211,7 @@ export default function HeroSection() {
                 variants={wordVariants}
                 initial="hidden"
                 animate="visible"
-                className="inline text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight  text-[#0d6efd] leading-none font-avant"
+                className="inline text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#0d6efd] leading-none font-avant"
               >
                 Dream
               </motion.h1>

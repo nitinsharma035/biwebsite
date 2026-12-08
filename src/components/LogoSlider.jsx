@@ -13,8 +13,7 @@ const clientLogos = [
   { src: "/image/webp/arg-grpoup.webp", alt: "ARG Group" },
   { src: "/image/webp/arg-punam.webp", alt: "ARG Puram" },
   { src: "/image/webp/ashiana-foundation.webp", alt: "Ashiana Foundation" },
-  { src: "/image/webp/atta.webp", alt: "Attavita" },
-  { src: "/image/webp/av.webp", alt: "Alumvista" },
+  { src: "/image/webp/atta.webp", alt: "Attavita" }, 
   { src: "/image/webp/awe.webp", alt: "Ageing With Ease" },
   { src: "/image/webp/bc.webp", alt: "Bhiwadi Connect" },
   { src: "/image/webp/cg.webp", alt: "CG Developers" },
@@ -24,29 +23,45 @@ const clientLogos = [
   { src: "/image/webp/icobn.webp", alt: "ICOBN" },
   { src: "/image/webp/k-group.webp", alt: "Krish Group" },
   { src: "/image/webp/krish-heights.webp", alt: "Krish Heights" },
-  { src: "/image/webp/kuldhara.webp", alt: "Kuldhara Realestate" },
-  { src: "/image/webp/lavanya.webp", alt: "Lavanya" },
+  { src: "/new-images/client-logo/kuldhara.png", alt: "Kuldhara Realestate" },
+  { src: "/new-images/client-logo/lavanya-homes.webp", alt: "Lavanya" },
   { src: "/image/webp/macc.webp", alt: "MACC" },
-  { src: "/image/webp/mg.webp", alt: "Mogli Group" },
-  { src: "/image/webp/mo.webp", alt: "MO" },
-  { src: "/image/webp/msalon.webp", alt: "M Salon" },
-  { src: "/image/webp/nh-8.webp", alt: "NH8 nhbakehouse" },
-  { src: "/image/webp/nikunj.webp", alt: "Krish Nikunj" },
-  { src: "/image/webp/rc.webp", alt: "RC Palace Hotel" },
+  { src: "/new-images/client-logo/mogli-group.webp", alt: "Mogli Group" },
+  { src: "/new-images/client-logo/manor-one.webp", alt: "Manor One" },
+  { src: "/new-images/client-logo/m-salon.webp", alt: "M Salon" }, 
+  { src: "/new-images/client-logo/rc-palace.webp", alt: "RC Palace Hotel" },
   { src: "/image/webp/rhn.webp", alt: "Rasoi NH-8" },
   { src: "/image/webp/rt.webp", alt: "Royal Retreat" },
   { src: "/image/webp/seasn.webp", alt: "Krish Seasons" },
   { src: "/image/webp/squre.webp", alt: "Krish Square" },
   { src: "/image/webp/te.webp", alt: "Tera Elegance" },
   { src: "/image/webp/tth.webp", alt: "Tick talk homes" },
-  { src: "/image/webp/uj.webp", alt: "urbana jewels" },
+  { src: "/new-images/client-logo/urbana-jawel.webp", alt: "urbana jewels" },
   { src: "/image/webp/Untitled-1.webp", alt: "Krish Harmony" },
   { src: "/image/webp/vsambar.webp", alt: "Manglam's vishamber" },
   { src: "/image/webp/Westway.webp", alt: "Ananta Westway Heights" },
-  { src: "/image/webp/7.webp", alt: "7th heaven" },
+  { src: "/new-images/client-logo/7-heaven.webp", alt: "7th heaven" },
   { src: "/image/webp/aavas.webp", alt: "Aavas Housing" },
   { src: "/image/webp/aditi.webp", alt: "Aditi Beauty School" },
-  { src: "/image/webp/ah.webp", alt: "Krish Aura Height" },
+  { src: "/new-images/client-logo/aura.webp", alt: "Krish Aura Height" },
+  { src: "/new-images/client-logo/alimvista.webp", alt: "Alim Vista" },
+  { src: "/new-images/client-logo/antara.webp", alt: "Antara" },
+  { src: "/new-images/client-logo/ashiana-housing.webp", alt: "Ashiana Housing" },
+  { src: "/new-images/client-logo/heroecomed.webp", alt: "Hero Ecomed" },
+  { src: "/new-images/client-logo/idt.webp", alt: "IDT" },
+  { src: "/new-images/client-logo/kika.webp", alt: "Kika" },
+  { src: "/new-images/client-logo/macklano.webp", alt: "Macklano" },
+  { src: "/new-images/client-logo/mop.webp", alt: "MOP" },
+  { src: "/new-images/client-logo/omron.webp", alt: "Omron" },
+  { src: "/new-images/client-logo/pll.webp", alt: "PLL" },
+  { src: "/new-images/client-logo/shivani.webp", alt: "Shivani" },
+  { src: "/new-images/client-logo/tradeuno.webp", alt: "Tradeuno" },
+  { src: "/new-images/client-logo/vardaan.webp", alt: "Vardaan" },
+  { src: "/new-images/client-logo/waimea.webp", alt: "Waimea" },
+  { src: "/new-images/client-logo/dgardencafe.webp", alt: "D Garden Cafe" },
+  { src: "/new-images/client-logo/ganga.webp", alt: "Ganga valley" },
+  { src: "/new-images/client-logo/trehan.webp", alt: "Trehan" },
+
 ];
 
 const middleIndex = Math.ceil(clientLogos.length / 2);
@@ -60,8 +75,8 @@ export default function LogoSlider() {
       className="w-full bg-gradient-to-b from-gray-50 via-white to-gray-50 py-16 overflow-hidden relative font-avant"
     >
       <div className="max-w-4xl mx-auto text-center mb-20 px-4"> 
-        <h2 className="text-2xl md:text-4xl uppercase font-normal text-[#003142] tracking-wide">
-          Chosen by <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-blue-500 font-normal">Leading Brands</span>
+        <h2 className="text-2xl md:text-4xl uppercase font-[800] text-[#003142] tracking-wide">
+          Chosen by <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-blue-500 font-[800]">Leading Brands</span>
         </h2>
         <p className="text-gray-500 text-sm sm:text-base md:text-lg mt-3 max-w-xl mx-auto font-normal">
           We collaborate closely with top enterprises, schools and real-estate leaders to create lasting digital impact.
@@ -78,17 +93,27 @@ export default function LogoSlider() {
             {row1Logos.map((logo, index) => (
               <div 
                 key={`row1-1-${index}`} 
-                className="bg-white rounded-[1.2rem] md:rounded-[1.8rem] shadow-[0_6px_25px_rgba(0,0,0,0.01)] border border-gray-100 flex-shrink-0 flex items-center justify-center w-[180px] md:w-[260px] h-[80px] md:h-[110px] px-4 cursor-pointer hover:border-gray-300 transition-all duration-300"
+                className="bg-white rounded-[1.2rem] md:rounded-[1.6rem] border border-gray-100 flex-shrink-0 flex items-center justify-center w-[180px] md:w-[250px] h-[105px] md:h-[135px] p-3 md:p-4 cursor-pointer hover:border-gray-300 transition-all duration-300"
               >
-                <img src={logo.src} alt={logo.alt} className="h-9 md:h-12 w-full object-contain pointer-events-none" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                <img 
+                  src={logo.src} 
+                  alt={logo.alt} 
+                  className="w-full h-full object-contain pointer-events-none" 
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }} 
+                />
               </div>
             ))}
             {row1Logos.map((logo, index) => (
               <div 
                 key={`row1-2-${index}`} 
-                className="bg-white rounded-[1.2rem] md:rounded-[1.8rem] shadow-[0_6px_25px_rgba(0,0,0,0.01)] border border-gray-100 flex-shrink-0 flex items-center justify-center w-[180px] md:w-[260px] h-[80px] md:h-[110px] px-4 cursor-pointer hover:border-gray-300 transition-all duration-300"
+                className="bg-white rounded-[1.2rem] md:rounded-[1.6rem] border border-gray-100 flex-shrink-0 flex items-center justify-center w-[180px] md:w-[250px] h-[105px] md:h-[135px] p-3 md:p-4 cursor-pointer hover:border-gray-300 transition-all duration-300"
               >
-                <img src={logo.src} alt={logo.alt} className="h-9 md:h-12 w-full object-contain pointer-events-none" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                <img 
+                  src={logo.src} 
+                  alt={logo.alt} 
+                  className="w-full h-full object-contain pointer-events-none" 
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }} 
+                />
               </div>
             ))}
           </div>
@@ -100,17 +125,27 @@ export default function LogoSlider() {
             {row2Logos.map((logo, index) => (
               <div 
                 key={`row2-1-${index}`} 
-                className="bg-white rounded-[1.2rem] md:rounded-[1.8rem] shadow-[0_6px_25px_rgba(0,0,0,0.01)] border border-gray-100 flex-shrink-0 flex items-center justify-center w-[180px] md:w-[260px] h-[80px] md:h-[110px] px-4 cursor-pointer hover:border-gray-300 transition-all duration-300"
+                className="bg-white rounded-[1.2rem] md:rounded-[1.6rem] border border-gray-100 flex-shrink-0 flex items-center justify-center w-[180px] md:w-[250px] h-[105px] md:h-[135px] p-3 md:p-4 cursor-pointer hover:border-gray-300 transition-all duration-300"
               >
-                <img src={logo.src} alt={logo.alt} className="h-9 md:h-12 w-full object-contain pointer-events-none" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                <img 
+                  src={logo.src} 
+                  alt={logo.alt} 
+                  className="w-full h-full object-contain pointer-events-none" 
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }} 
+                />
               </div>
             ))}
             {row2Logos.map((logo, index) => (
               <div 
                 key={`row2-2-${index}`} 
-                className="bg-white rounded-[1.2rem] md:rounded-[1.8rem] shadow-[0_6px_25px_rgba(0,0,0,0.01)] border border-gray-100 flex-shrink-0 flex items-center justify-center w-[180px] md:w-[260px] h-[80px] md:h-[110px] px-4 cursor-pointer hover:border-gray-300 transition-all duration-300"
+                className="bg-white rounded-[1.2rem] md:rounded-[1.6rem] border border-gray-100 flex-shrink-0 flex items-center justify-center w-[180px] md:w-[250px] h-[105px] md:h-[135px] p-3 md:p-4 cursor-pointer hover:border-gray-300 transition-all duration-300"
               >
-                <img src={logo.src} alt={logo.alt} className="h-9 md:h-12 w-full object-contain pointer-events-none" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                <img 
+                  src={logo.src} 
+                  alt={logo.alt} 
+                  className="w-full h-full object-contain pointer-events-none" 
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }} 
+                />
               </div>
             ))}
           </div>

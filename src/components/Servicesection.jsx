@@ -83,7 +83,7 @@ export default function ServicesLightSection() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#830fbc]" />
               Our Specialization
             </div>
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-normal tracking-wide text-slate-900">
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-[800] tracking-wide text-slate-900">
               Services We Offer
             </h2>
           </div>
@@ -116,7 +116,8 @@ export default function ServicesLightSection() {
         </div>
 
         {/* ================= TRUE HARDWARE-ACCELERATED INFINITE CAROUSEL ================= */}
-        <div className="w-full overflow-hidden">
+        {/* pt-2 pb-8 add kiya hai taaki shadow clip na ho aur neeche wale div ko touch na kare */}
+        <div className="w-full overflow-hidden pt-2 pb-8">
           <Swiper
             modules={[Autoplay, Navigation]}
             onBeforeInit={(swiper) => {
@@ -155,12 +156,12 @@ export default function ServicesLightSection() {
             className="!overflow-visible cursor-grab active:cursor-grabbing"
           >
             {servicesData.map((item) => (
-              <SwiperSlide key={item.id} className="h-auto">
+              <SwiperSlide key={item.id} className="!h-auto">
                 <Link
                   to={`/services/${item.slug}`}
                   draggable={false}
                   onDragStart={(e) => e.preventDefault()}
-                  className="group flex flex-col justify-between h-full py-6 px-4 sm:px-6 rounded-2xl border border-slate-200 hover:border-slate-300 bg-white hover:shadow-lg transition-all duration-300 no-underline select-none cursor-grab active:cursor-grabbing"
+                  className="group flex flex-col justify-between h-full py-6 px-4 sm:px-6 rounded-2xl border border-slate-200 hover:border-slate-300 bg-white shadow-lg transition-all duration-300 no-underline select-none cursor-grab active:cursor-grabbing"
                 >
                   <div>
                     {/* Video Container */}
@@ -204,7 +205,7 @@ export default function ServicesLightSection() {
         </div>
 
         {/* ================= VIEW ALL SERVICES BUTTON ================= */}
-        <div className="mt-14 sm:mt-20 flex justify-center">
+        <div className="mt-6 sm:mt-12 flex justify-center">
           <Link
             to="/services"
             className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-slate-900 text-white font-medium text-xs sm:text-sm tracking-widest uppercase hover:bg-[#830fbc] transition-all duration-300 shadow-sm group no-underline"

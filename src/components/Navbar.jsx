@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const itcStyle = { fontFamily: "'ITC Avant Garde Gothic', 'ITCAvantGardeStd', sans-serif" };
@@ -26,20 +26,26 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const location = useLocation();
   const logoImage = '/new-images/logo.png';
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'Services', path: '/services' },
-    { name: 'About Us', path: '/about' },
+    { name: 'About', path: '/about' },
     { name: 'Portfolio', path: '/portfolio' },
+    { name: 'Services', path: '/services' },
+    { name: 'Career', path: '/career' },
     { name: 'Contact', path: '/contact' },
   ];
 
   // Window resize detection for responsive transitions
   useEffect(() => {
     const checkScreen = () => {
-      setIsMobile(window.innerWidth < 768);
+      const mobile = window.innerWidth < 768;
+      setIsMobile(mobile);
+      if (!mobile) {
+        setIsOpen(false);
+      }
     };
     checkScreen();
     window.addEventListener('resize', checkScreen);
@@ -57,17 +63,10 @@ export default function Navbar() {
     ease: [0.76, 0, 0.24, 1]
   };
 
-  // Responsive Variants: Mobile me right-to-left (x-axis), Desktop me split (y-axis)
-  const leftPanelVariants = {
-    initial: isMobile ? { x: "100%", y: "0%" } : { y: "-100%", x: "0%" },
+  const mobilePanelVariants = {
+    initial: { x: "100%", y: "0%" },
     animate: { x: "0%", y: "0%" },
-    exit: isMobile ? { x: "100%", y: "0%" } : { y: "-100%", x: "0%" }
-  };
-
-  const rightPanelVariants = {
-    initial: isMobile ? { x: "100%", y: "0%" } : { y: "100%", x: "0%" },
-    animate: { x: "0%", y: "0%" },
-    exit: isMobile ? { x: "100%", y: "0%" } : { y: "100%", x: "0%" }
+    exit: { x: "100%", y: "0%" }
   };
 
   return (
@@ -82,18 +81,19 @@ export default function Navbar() {
         }
       `}</style>
 
-      {/* Sticky Default Header */}
+      {/* Sticky Header */}
       <header
-        style={itcStyle}
+        style={{ ...itcStyle, zIndex: 99 }}
         className={`fixed top-0 left-0 w-full z-30 transition-all duration-300 ${
-          isOpen ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
+          isOpen && isMobile ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
         } ${
           scrolled
-            ? 'bg-white backdrop-blur-md shadow-sm border-b border-slate-100 py-3.5'
+            ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100 py-3.5'
             : 'bg-white py-5'
         }`}
       >
         <div className="w-full px-6 sm:px-10 md:px-14 flex items-center justify-between">
+          {/* Left: Logo + Tagline */}
           <Link to="/" className="flex items-center gap-3 group">
             <img
               src={logoImage}
@@ -105,7 +105,28 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <div className="flex items-center gap-3">
+          {/* Right: Desktop Open Navigation Menu */}
+          <nav className="hidden md:flex items-center gap-7 lg:gap-10">
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.path;
+              return (
+                <Link
+                  key={link.name}
+                  to={link.path}
+                  className={`relative text-sm lg:text-[15px] tracking-[0.06em] transition-colors duration-200 py-1 ${
+                    isActive
+                      ? 'text-[#0A95DC] font-semibold'
+                      : 'text-slate-900 font-normal hover:text-[#0A95DC]'
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right: Mobile Hamburger Button (Hidden on Desktop) */}
+          <div className="flex md:hidden items-center gap-3">
             <button
               type="button"
               onClick={() => setIsOpen(true)}
@@ -122,40 +143,39 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Menu Container */}
+      {/* Mobile Drawer Menu */}
       <AnimatePresence>
-        {isOpen && (
-          <div style={itcStyle} className="fixed inset-0 z-50 overflow-hidden">
-            <div className="relative w-full h-full flex flex-col md:flex-row z-20 overflow-y-auto md:overflow-hidden bg-blue-950">
+        {isOpen && isMobile && (
+          <div style={itcStyle} className="fixed inset-0 z-50 overflow-hidden md:hidden">
+            <div className="relative w-full h-full flex flex-col z-20 overflow-y-auto bg-blue-950">
               
-              {/* LEFT / TOP PANEL */}
+              {/* TOP PANEL */}
               <motion.div
-                variants={leftPanelVariants}
+                variants={mobilePanelVariants}
                 initial="initial"
                 animate="animate"
                 exit="exit"
                 transition={panelTransition}
-                className="w-full md:w-1/2 min-h-fit md:h-full bg-blue-950 border-b md:border-b-0 md:border-r border-white/10 flex flex-col justify-between p-6 sm:p-10 md:p-14"
+                className="w-full min-h-fit bg-blue-950 border-b border-white/10 flex flex-col justify-between p-6 sm:p-10"
               >
-                {/* Left Header Inside Panel */}
-                <div className="flex items-center justify-between gap-3 mb-8 md:mb-0">
+                {/* Header Inside Panel */}
+                <div className="flex items-center justify-between gap-3 mb-8">
                   <Link to="/" onClick={() => setIsOpen(false)} className="flex items-center gap-3 group">
                     <img
                       src={logoImage}
                       alt="Brand Logo"
                       className="h-8 w-8 sm:h-9 sm:w-9 object-cover group-hover:scale-105 transition-transform duration-200"
                     />
-                    <span className="text-xs md:text-sm font-medium text-white/90">
+                    <span className="text-xs font-medium text-white/90">
                       We help businesses grow
                     </span>
                   </Link>
 
-                  {/* Close button inside panel on mobile */}
                   <button
                     type="button"
                     onClick={() => setIsOpen(false)}
                     aria-label="Close Menu"
-                    className="md:hidden w-10 h-10 rounded-full flex items-center justify-center bg-white/10 text-white hover:bg-white/20 border border-white/20 transition-all duration-300 active:scale-95 shrink-0"
+                    className="w-10 h-10 rounded-full flex items-center justify-center bg-white/10 text-white hover:bg-white/20 border border-white/20 transition-all duration-300 active:scale-95 shrink-0"
                   >
                     <div className="relative w-4 h-4 flex items-center justify-center">
                       <span className="absolute w-4 h-[2px] bg-current rounded-full rotate-45" />
@@ -164,19 +184,19 @@ export default function Navbar() {
                   </button>
                 </div>
 
-                {/* Nav Links */}
-                <nav className="flex flex-col space-y-3 sm:space-y-4 my-auto py-4 md:py-0">
+                {/* Mobile Nav Links */}
+                <nav className="flex flex-col space-y-3 sm:space-y-4 my-auto py-4">
                   {navLinks.map((link, idx) => (
                     <motion.div
                       key={link.name}
-                      initial={{ opacity: 0, x: isMobile ? 30 : 0, y: isMobile ? 0 : 20 }}
-                      animate={{ opacity: 1, x: 0, y: 0 }}
+                      initial={{ opacity: 0, x: 30 }}
+                      animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.2 + idx * 0.05, duration: 0.4 }}
                     >
                       <Link
                         to={link.path}
                         onClick={() => setIsOpen(false)}
-                        className="group flex items-baseline gap-4 text-3xl sm:text-5xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white/80 hover:text-white transition-all duration-300 w-fit"
+                        className="group flex items-baseline gap-4 text-3xl sm:text-5xl font-bold tracking-tight text-white/80 hover:text-white transition-all duration-300 w-fit"
                       >
                         <span className="relative inline-block">
                           {link.name}
@@ -186,49 +206,28 @@ export default function Navbar() {
                     </motion.div>
                   ))}
                 </nav>
-
-                {/* Left Bottom Meta */}
-                <div className="hidden md:block text-xs text-blue-300/60 font-mono pt-4 border-t border-white/10">
-                  <span>© 2026 Being Ingenious Media Pvt. Ltd.</span>
-                </div>
               </motion.div>
 
-              {/* RIGHT / BOTTOM PANEL */}
+              {/* BOTTOM PANEL */}
               <motion.div
-                variants={rightPanelVariants}
+                variants={mobilePanelVariants}
                 initial="initial"
                 animate="animate"
                 exit="exit"
                 transition={panelTransition}
-                className="w-full md:w-1/2 min-h-fit md:h-full bg-blue-950 flex flex-col justify-between p-6 sm:p-10 md:p-14"
+                className="w-full min-h-fit bg-blue-950 flex flex-col justify-between p-6 sm:p-10"
               >
-                {/* Right Header Inside Panel (Desktop Close Button) */}
-                <div className="hidden md:flex items-center justify-end gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setIsOpen(false)}
-                    aria-label="Close Menu"
-                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center bg-white/10 text-white hover:bg-white/20 border border-white/20 transition-all duration-300 active:scale-95"
-                  >
-                    <div className="relative w-4 h-4 flex items-center justify-center">
-                      <span className="absolute w-4 h-[2px] bg-current rounded-full rotate-45" />
-                      <span className="absolute w-4 h-[2px] bg-current rounded-full -rotate-45" />
-                    </div>
-                  </button>
-                </div>
-
-                {/* Contact Content */}
                 <motion.div
-                  initial={{ opacity: 0, x: isMobile ? 30 : 0, y: isMobile ? 0 : 25 }}
-                  animate={{ opacity: 1, x: 0, y: 0 }}
+                  initial={{ opacity: 0, x: 30 }}
+                  animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.35, duration: 0.4 }}
-                  className="flex flex-col justify-center space-y-6 sm:space-y-10 my-auto max-w-md pt-6 md:pt-0"
+                  className="flex flex-col justify-center space-y-6 sm:space-y-10 my-auto max-w-md pt-6"
                 >
                   <div>
                     <p className="text-xs tracking-widest text-[#0A95DC] uppercase font-mono mb-2">Get in touch</p>
                     <a
                       href="mailto:marketing@beingingenious.in"
-                      className="text-lg sm:text-2xl md:text-3xl text-white hover:text-[#0A95DC] transition-colors font-medium inline-block tracking-tight"
+                      className="text-lg sm:text-2xl text-white hover:text-[#0A95DC] transition-colors font-medium inline-block tracking-tight"
                     >
                       marketing@beingingenious.in
                     </a>
@@ -236,7 +235,7 @@ export default function Navbar() {
 
                   <div>
                     <p className="text-xs tracking-widest text-blue-200/70 uppercase font-mono mb-2">Location</p>
-                    <p className="text-xs sm:text-sm md:text-base text-blue-100/90 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
                       Office no. 815, platinum tower, badshahpur sohna rd, <br />
                       malibu town, sector 47, gurugram, haryana 122018
                     </p>
@@ -252,9 +251,8 @@ export default function Navbar() {
                   </div>
                 </motion.div>
 
-                {/* Right Bottom Meta */}
-                <div className="text-xs text-blue-300/60 font-mono pt-6 md:pt-4 border-t border-white/10 flex justify-between md:justify-end items-center">
-                  <span className="md:hidden">© 2026 Being Ingenious Media Pvt. Ltd.</span>
+                <div className="text-xs text-blue-300/60 font-mono pt-6 border-t border-white/10 flex justify-between items-center">
+                  <span>© 2026 Being Ingenious Media Pvt. Ltd.</span>
                   <span>All rights reserved.</span>
                 </div>
               </motion.div>

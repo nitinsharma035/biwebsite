@@ -75,7 +75,7 @@ export default function CareerPage() {
       type: "Full-Time",
       loc: "On-Site",
       accent: "#0A95DC",
-      previewImg: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
+      previewImg: "new-images/job-1.png",
       applyUrl: "/jobs/performance-marketing-apply", 
       desc: "We're looking for a Performance Marketing Executive with 1.5–3 years of hands-on experience in managing Google Ads campaigns. You'll be responsible for planning, executing, optimizing, and scaling paid campaigns.",
       requirements: [
@@ -93,7 +93,7 @@ export default function CareerPage() {
       type: "Full-Time / Intern",
       loc: "On-Site",
       accent: "#830FBC",
-      previewImg: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=800&auto=format&fit=crop",
+      previewImg: "new-images/job-1.png",
       applyUrl: "/jobs/sales-executive-apply", 
       desc: "We're looking for a Sales Intern / Sales Executive with a passion for communication and relationship building. This role is ideal for freshers who are eager to learn, generate leads, and engage with potential clients.",
       requirements: [
@@ -111,7 +111,7 @@ export default function CareerPage() {
       type: "Full-Time",
       loc: "On-Site",
       accent: "#0A95DC",
-      previewImg: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=800&auto=format&fit=crop",
+      previewImg: "new-images/job-1.png",
       applyUrl: "/jobs/social-media-apply", 
       desc: "We're looking for a Social Media & Content Marketing Executive who is creative, trend-aware, and passionate about digital storytelling. Perfect for freshers wanting to grow brand presence across digital channels.",
       requirements: [
@@ -129,7 +129,7 @@ export default function CareerPage() {
       type: "Full-Time",
       loc: "On-Site",
       accent: "#830FBC",
-      previewImg: "https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=800&auto=format&fit=crop",
+      previewImg: "new-images/job-1.png",
       applyUrl: "/jobs/graphic-designer-apply", 
       desc: "We're looking for a Graphic Designer with 1–3 years of professional experience who can transform ideas into visually compelling designs for digital campaigns, social media, and branding materials.",
       requirements: [
@@ -179,9 +179,9 @@ export default function CareerPage() {
             We Are Hiring
           </span>
 
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-tight text-[#003142] uppercase leading-[1.03] max-w-5xl mx-auto">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-[#003142] uppercase leading-[1.03] max-w-5xl mx-auto">
             YOUR TALENT <br />
-            <span className="text-[#0A95DC] font-normal">
+            <span className="text-[#0A95DC] font-bold">
               BELONGS HERE.
             </span>
           </h1>
@@ -229,7 +229,7 @@ export default function CareerPage() {
             <span className="text-xs font-normal tracking-[0.25em] text-[#0A95DC] uppercase block">
               OUR CULTURE
             </span>
-            <h2 className="text-3xl sm:text-5xl font-normal text-[#003142] uppercase tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-bold text-[#003142] uppercase tracking-tight">
               The Extras You Deserve
             </h2>
           </div>
@@ -266,7 +266,7 @@ export default function CareerPage() {
                 className="bg-white border border-slate-200/80 rounded-[2rem] p-8 sm:p-10 shadow-sm hover:shadow-xl transition-all duration-300 relative overflow-hidden group flex flex-col justify-between space-y-6"
               >
                 <div className="space-y-4">
-                  <span className="text-xs font-mono font-normal tracking-widest text-[#830FBC]">
+                  <span className="text-xs font-normal tracking-widest text-[#830FBC]">
                     // {perk.tag}
                   </span>
                   <h3 className="text-xl font-normal text-[#003142] tracking-tight group-hover:text-[#0A95DC] transition-colors">
@@ -289,7 +289,7 @@ export default function CareerPage() {
               <span className="text-xs font-normal tracking-[0.25em] text-[#830FBC] uppercase block mb-1">
                 JOIN THE SQUAD
               </span>
-              <h2 className="text-3xl sm:text-5xl font-normal text-[#003142] uppercase tracking-tight">
+              <h2 className="text-3xl sm:text-5xl font-bold text-[#003142] uppercase tracking-tight">
                 Open Opportunities
               </h2>
             </div>
@@ -323,7 +323,7 @@ export default function CareerPage() {
                       <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 flex-1">
                         <span 
                           style={{ color: job.accent }}
-                          className="text-xs font-normal tracking-widest uppercase font-mono"
+                          className="text-xs font-normal tracking-widest uppercase"
                         >
                           {job.dept}
                         </span>
@@ -403,13 +403,13 @@ export default function CareerPage() {
               })}
             </div>
 
-            {/* Right Sticky Preview Container */}
-            <div className="hidden lg:block w-[340px] h-[460px] sticky top-36 overflow-hidden rounded-[2.5rem] bg-white border border-slate-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.06)] p-2">
+            {/* Right Fixed-Height Sticky Preview Container */}
+            <div className="hidden lg:block w-[400px] h-[550px] shrink-0 sticky top-36 overflow-hidden rounded-[2.5rem] bg-white border border-slate-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.06)] p-2">
               <div className="relative w-full h-full rounded-[2rem] overflow-hidden bg-slate-900">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={hoveredJobImg || "default-career"}
-                    src={hoveredJobImg || "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"}
+                    src={hoveredJobImg || "new-images/job-1.png"}
                     alt="Job Preview"
                     initial={{ opacity: 0, scale: 1.06 }}
                     animate={{ opacity: 1, scale: 1 }}
