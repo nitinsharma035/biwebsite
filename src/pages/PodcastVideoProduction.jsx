@@ -251,6 +251,8 @@ export default function ServiceDetail() {
 
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const [activeVideo, setActiveVideo] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -269,10 +271,54 @@ export default function ServiceDetail() {
     }));
   }, [service]);
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
-    console.log("Podcast & Video Production Quote submitted:", formData);
-    alert("Thank you! Your podcast & video production inquiry has been received.");
+    setIsSubmitting(true);
+    setSubmitError("");
+
+    try {
+      const response = await fetch(
+        "https://www.beingingenious.in/api/submit-quote.php",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            ...formData,
+            serviceSlug: slug || "podcast-video-production",
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (response.ok && result.status === "success") {
+        setFormData({
+          name: "",
+          company: "",
+          phone: "",
+          email: "",
+          industry: "",
+          requirement: "",
+          packageType: "",
+        });
+
+        // Redirect to Thank You page
+        window.location.href = "/thankyou/";
+      } else {
+        setSubmitError(
+          result.message || "Something went wrong. Please try again."
+        );
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+      setSubmitError(
+        "Network error. Please check your connection and try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -286,7 +332,7 @@ export default function ServiceDetail() {
         style={itcStyle}
         className="w-full min-h-screen bg-[#F4F7FF] text-slate-900 overflow-x-hidden pt-20 sm:pt-24"
       >
-        
+        {/* Hero Section */}
         <section className="relative w-full pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-10 bg-gradient-to-b from-[#F4F7FF] via-white to-[#FAFBFD]">
           <div className="max-w-5xl mx-auto text-center space-y-5">
             <span className="inline-block text-[11px] font-semibold tracking-[0.22em] uppercase text-[#5B4FE9]">
@@ -312,7 +358,7 @@ export default function ServiceDetail() {
             </div>
           </div>
 
-          
+          {/* Videos Showcase */}
           <div className="max-w-7xl mx-auto mt-12 sm:mt-14">
             <div className="relative bg-white rounded-[2rem] p-5 sm:p-8 shadow-[0_20px_60px_rgba(15,23,42,0.06)] border border-slate-100">
               <p className="text-center text-xs sm:text-sm font-semibold text-slate-700 mb-6">
@@ -320,7 +366,6 @@ export default function ServiceDetail() {
               </p>
 
               <div className="relative px-2 sm:px-4">
-                
                 <button
                   type="button"
                   aria-label="Previous video"
@@ -329,7 +374,6 @@ export default function ServiceDetail() {
                   <ChevronLeft size={18} />
                 </button>
 
-                
                 <button
                   type="button"
                   aria-label="Next video"
@@ -367,24 +411,20 @@ export default function ServiceDetail() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/20" />
 
-                        
                         <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-[10px] font-semibold text-slate-900">
                           {video.badge}
                         </span>
 
-                        
                         <span className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm text-[10px] font-medium text-white">
                           {video.duration}
                         </span>
 
-                        
                         <div className="absolute inset-0 flex items-center justify-center">
                           <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white/25 backdrop-blur-md border border-white/50 flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-[#5B4FE9] group-hover:border-[#5B4FE9] transition-all">
                             <Play size={20} fill="currentColor" className="ml-0.5" />
                           </div>
                         </div>
 
-                        
                         <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2">
                           <p className="text-white text-xs sm:text-sm font-semibold line-clamp-1">
                             {video.title}
@@ -402,7 +442,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        
+        {/* Video Lightbox Modal */}
         <AnimatePresence>
           {activeVideo && (
             <motion.div
@@ -451,7 +491,7 @@ export default function ServiceDetail() {
           )}
         </AnimatePresence>
 
-        
+        {/* Stats Section */}
         <section className="w-full py-10 sm:py-14 px-4 sm:px-6 lg:px-10 bg-white border-y border-slate-100">
           <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {service.stats.map((stat, idx) => (
@@ -467,7 +507,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        
+        {/* Offerings Section */}
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC]">
           <div className="max-w-7xl mx-auto space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -526,7 +566,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        
+        {/* Comparison Section */}
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-white">
           <div className="max-w-6xl mx-auto space-y-10">
             <div className="text-center space-y-2">
@@ -603,7 +643,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        
+        {/* Industries Section */}
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC]">
           <div className="max-w-7xl mx-auto space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -648,7 +688,7 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        
+        {/* FAQs Section */}
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-white">
           <div className="max-w-5xl mx-auto space-y-10">
             <div className="text-center space-y-2">
@@ -710,13 +750,12 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        
+        {/* Quote Form Section */}
         <section
           id="quote-form"
           className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC] border-t border-slate-100"
         >
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-3">
                 <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-[#5B4FE9]">
@@ -730,7 +769,6 @@ export default function ServiceDetail() {
                 </p>
               </div>
 
-              
               <div className="space-y-3.5 pt-1">
                 {service.formOptions.highlights.map((item, idx) => (
                   <div
@@ -753,7 +791,6 @@ export default function ServiceDetail() {
               </div>
             </div>
 
-            
             <div className="lg:col-span-7">
               <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
                 <div className="mb-6">
@@ -916,12 +953,23 @@ export default function ServiceDetail() {
                     </div>
                   </div>
 
+                  {submitError && (
+                    <div className="p-3.5 rounded-xl text-xs sm:text-sm font-medium bg-red-50 text-red-700 border border-red-200">
+                      {submitError}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full mt-2 py-3.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 hover:opacity-95 transition active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
+                    disabled={isSubmitting}
+                    className="w-full mt-2 py-3.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 hover:opacity-95 transition active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    <span>Get My Production Quote</span>
-                    <ArrowRight size={16} />
+                    <span>
+                      {isSubmitting
+                        ? "Submitting Request..."
+                        : "Get My Production Quote"}
+                    </span>
+                    {!isSubmitting && <ArrowRight size={16} />}
                   </button>
                 </form>
               </div>

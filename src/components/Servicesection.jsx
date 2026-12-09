@@ -32,7 +32,7 @@ const servicesData = [
   },
   {
     id: 4,
-    slug: 'lead-genration',
+    slug: 'lead-generation',
     title: 'Lead Genration',
     description:
       'Crafting high-impact motion graphics, interactive 3D WebGL shaders, visual storytelling, and micro-interactions.',
@@ -40,7 +40,7 @@ const servicesData = [
   },
   {
     id: 5,
-    slug: 'podcasr-video-production',
+    slug: 'podcast-video-production',
     title: 'Podcast & Video Production',
     description:
       'Developing cross-platform native iOS and Android applications with silky-smooth micro-animations.',
@@ -56,8 +56,8 @@ const servicesData = [
   },
   {
     id: 7,
-    slug: 'eommarce-marketing',
-    title: 'Ecommarce marketing',
+    slug: 'ecommerce-marketing',
+    title: 'E-Commerce Marketing',
     description:
       'Integrating smart LLMs, custom machine learning workflows, and automated pipeline solutions.',
     video: 'new-images/E-COMMERCECOMP.mp4',

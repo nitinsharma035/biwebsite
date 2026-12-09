@@ -53,7 +53,7 @@ export default function App() {
         <Route path="/services/ugc-ai-content" element={<UGCAIContent />} />
         <Route path="/services/web-development" element={<WebDevelopment />} />
         <Route path="/services/branding-communication" element={<BrandingCommunication />} />
-        <Route path="/services/lead-genration" element={<LeadGeneration />} />
+        <Route path="/services/lead-generation" element={<LeadGeneration />} />
         <Route path="/services/podcast-video-production" element={<PodcastVideoProduction />} />
         <Route path="/services/seo-digital-marketing" element={<SearchEngineOptimization />} />
         <Route path="/services/ecommerce-marketing" element={<EcommerceMarketing />} />

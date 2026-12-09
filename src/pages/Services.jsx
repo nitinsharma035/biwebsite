@@ -44,7 +44,7 @@ const servicesData = [
   },
   {
     id: 4,
-    slug: "lead-genration",
+    slug: "lead-generation",
     title: "Lead Generation",
     description:
       "Crafting high-impact motion graphics, interactive 3D WebGL shaders, visual storytelling, and micro-interactions.",
