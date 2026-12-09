@@ -275,7 +275,7 @@ export default function ServiceDetail() {
 
     try {
       const response = await fetch(
-        "https://www.beingingenious.in/api/submit-quote.php",
+        "https://biwebsite.vercel.app/api/submit-quote.php",
         {
           method: "POST",
           headers: {
