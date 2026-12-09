@@ -354,17 +354,7 @@ export default function Navbar() {
                                       <span>{srv.name}</span>
                                       <ArrowUpRight size={15} className="text-blue-300/60" />
                                     </Link>
-                                  ))}
-                                  <Link
-                                    to="/services"
-                                    onClick={() => {
-                                      setIsOpen(false);
-                                      setMobileServicesOpen(false);
-                                    }}
-                                    className="text-sm font-semibold text-[#0A95DC] pt-1"
-                                  >
-                                    View All Services →
-                                  </Link>
+                                  ))} 
                                 </div>
                               </motion.div>
                             )}
