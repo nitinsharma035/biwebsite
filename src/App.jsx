@@ -1,5 +1,5 @@
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -26,12 +26,26 @@ import WebDevelopment from "./pages/WebDevelopment";
 import LeadGeneration from "./pages/LeadGeneration";
 import SearchEngineOptimization from "./pages/SearchEngineOptimization";
 import EcommerceMarketing from "./pages/EcommerceMarketing";
+import CareerThankYou from "./pages/CareerThankYou";
 
 export default function App() {
+  const location = useLocation();
+
+  // Jin routes par Navbar aur Footer hide rakhna hai
+  const hideLayoutPaths = [
+    "/thankyou",
+    "/thankyou/",
+    "/career/thankyou",
+    "/career/thankyou/",
+  ];
+  const shouldHideLayout = hideLayoutPaths.includes(
+    location.pathname.toLowerCase()
+  );
+
   return (
     <>
       <ScrollToTop />
-      <Navbar />
+      {!shouldHideLayout && <Navbar />}
 
       <Routes>
         <Route path="/" element={<Home />} />
@@ -57,9 +71,10 @@ export default function App() {
         <Route path="/services/podcast-video-production" element={<PodcastVideoProduction />} />
         <Route path="/services/seo-digital-marketing" element={<SearchEngineOptimization />} />
         <Route path="/services/ecommerce-marketing" element={<EcommerceMarketing />} />
+        <Route path="/career/thankyou" element={<CareerThankYou />} />
       </Routes>
 
-      <Footer />
+      {!shouldHideLayout && <Footer />}
     </>
   );
 }
