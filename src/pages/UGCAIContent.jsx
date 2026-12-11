@@ -231,7 +231,7 @@ export default function ServiceDetail() {
 
     try {
       const response = await fetch(
-        "https://www.beingingenious.in/api/submit-quote.php", // <-- Apna live PHP URL yahan daalein
+        "https://www.beingingenious.in/api/services-mail.php", // <-- Apna live PHP URL yahan daalein
         {
           method: "POST",
           headers: {

@@ -270,7 +270,7 @@ export default function CareerDetail() {
                   {job.dept} // {job.type}
                 </span>
 
-                <h1 className="text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#003142] uppercase leading-[1.08]">
+                <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-normal text-[#003142] uppercase leading-[1.08]">
                   {job.role}
                 </h1>
 

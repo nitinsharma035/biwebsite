@@ -168,12 +168,8 @@ export default function AboutSection() {
             style={{ x: slidesX }}
             className="flex flex-nowrap will-change-transform w-full"
           >
-
-            
             <div className="w-screen shrink-0 px-3 sm:px-10 md:px-20 flex items-center justify-center font-avant">
               <div className="w-full max-w-7xl max-h-[76dvh] md:max-h-none overflow-y-auto md:overflow-visible grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-stretch bg-[#b0d4ef] p-3 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl shadow-sm">
-
-                
                 <div
                   onPointerMove={handlePointerMove}
                   className="lg:col-span-6 h-[190px] sm:h-[260px] md:min-h-[360px] rounded-xl sm:rounded-2xl p-3 sm:p-5 md:p-6 relative overflow-hidden flex flex-col justify-between text-white select-none shadow-inner bg-cover bg-center bg-no-repeat"

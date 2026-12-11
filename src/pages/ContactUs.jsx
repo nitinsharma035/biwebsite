@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Send, ChevronDown, Mail, Phone, MapPin } from "lucide-react";
 
@@ -21,8 +20,6 @@ const SERVICES_LIST = [
 const easeCinematic = [0.16, 1, 0.3, 1];
 
 export default function ContactPage() {
-  const navigate = useNavigate();
-
   const [formState, setFormState] = useState({
     name: "",
     company: "",
@@ -39,26 +36,38 @@ export default function ContactPage() {
     setErrorMessage("");
 
     try {
-      const response = await fetch("/mail.php", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formState),
-      });
+      const response = await fetch(
+        "https://www.beingingenious.in/api/contactmail.php",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formState),
+        }
+      );
 
       const result = await response.json();
 
       if (response.ok && result.status === "success") {
-        navigate("/thankyou");
+        setFormState({
+          name: "",
+          company: "",
+          email: "",
+          service: "",
+          message: "",
+        });
+        window.location.href = "/thankyou/";
       } else {
         setErrorMessage(
           result.message || "Failed to transmit message. Please try again."
         );
       }
     } catch (error) {
-      console.log("Transmission Error:", error);
-      navigate("/thankyou");
+      console.error("Transmission Error:", error);
+      setErrorMessage(
+        "Network error. Please check your connection and try again."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -74,19 +83,16 @@ export default function ContactPage() {
         />
       </Helmet>
 
-      
       <section
         style={itcStyle}
         className="relative w-full min-h-screen flex flex-col gap-8 lg:gap-10 px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32 pb-14 bg-[#FAFBFD] font-avant select-none antialiased overflow-x-hidden"
       >
-        
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: easeCinematic }}
           className="w-full grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6"
         >
-          
           <div className="bg-white rounded-[1.5rem] p-5 sm:p-6 flex items-center gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-slate-200/70 hover:border-[#0A95DC]/50 transition-all">
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0A95DC] to-[#0066FF] text-white flex items-center justify-center shrink-0 shadow-sm">
               <Mail size={20} />
@@ -104,7 +110,6 @@ export default function ContactPage() {
             </div>
           </div>
 
-          
           <div className="bg-white rounded-[1.5rem] p-5 sm:p-6 flex items-center gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-slate-200/70 hover:border-[#0A95DC]/50 transition-all">
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0A95DC] to-[#0066FF] text-white flex items-center justify-center shrink-0 shadow-sm">
               <Phone size={20} />
@@ -128,7 +133,6 @@ export default function ContactPage() {
             </div>
           </div>
 
-          
           <div className="bg-white rounded-[1.5rem] p-5 sm:p-6 flex items-center gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-slate-200/70 hover:border-[#0A95DC]/50 transition-all">
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0A95DC] to-[#0066FF] text-white flex items-center justify-center shrink-0 shadow-sm">
               <MapPin size={20} />
@@ -138,15 +142,13 @@ export default function ContactPage() {
                 Our Office
               </p>
               <p className="text-xs sm:text-[13.5px] font-medium text-[#003142] leading-snug mt-1">
-                Office no. 815, platinum tower, badshahpur sohna rd, malibu town, sector 47, gurugram, haryana 122018
+                Office no. 815, platinum tower, badshahpur sohna road, malibu town, sector 47, gurugram, haryana 122018
               </p>
             </div>
           </div>
         </motion.div>
 
-        
         <div className="w-full flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-          
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -165,7 +167,6 @@ export default function ContactPage() {
             ></iframe>
           </motion.div>
 
-          
           <motion.aside
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}

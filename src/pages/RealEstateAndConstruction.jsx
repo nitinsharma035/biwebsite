@@ -196,6 +196,57 @@ export default function RealEstateMarketingPage() {
   const [canScrollLeftReels, setCanScrollLeftReels] = useState(false);
   const [canScrollRightReels, setCanScrollRightReels] = useState(true);
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [formData, setFormData] = useState({
+    name: "",
+    projectType: "",
+    email: "",
+    projectLocation: "",
+    phone: "",
+    projectDetails: ""
+  });
+
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitError("");
+
+    try {
+      const response = await fetch("https://www.beingingenious.in/api/work-mail.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          pageTitle: "Real Estate Marketing",
+          ...formData
+        })
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.status === "success") {
+        setFormData({
+          name: "",
+          projectType: "",
+          email: "",
+          projectLocation: "",
+          phone: "",
+          projectDetails: ""
+        });
+        window.location.href = "/thankyou/";
+      } else {
+        setSubmitError(result.message || "Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+      setSubmitError("Network error. Please check your connection and try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const checkTopScrollState = () => {
     if (!topSliderRef.current) return;
     const { scrollLeft, scrollWidth, clientWidth } = topSliderRef.current;
@@ -230,6 +281,7 @@ export default function RealEstateMarketingPage() {
       window.removeEventListener("resize", checkReelsScrollState);
     };
   }, []);
+
   useEffect(() => {
     const interval = setInterval(() => {
       if (!creativeSliderRef.current) return;
@@ -246,6 +298,7 @@ export default function RealEstateMarketingPage() {
 
     return () => clearInterval(interval);
   }, []);
+
   const handleTopScroll = (direction) => {
     if (!topSliderRef.current) return;
     const container = topSliderRef.current;
@@ -256,6 +309,7 @@ export default function RealEstateMarketingPage() {
       behavior: "smooth"
     });
   };
+
   const handleCreativeScroll = (direction) => {
     if (!creativeSliderRef.current) return;
     const container = creativeSliderRef.current;
@@ -266,6 +320,7 @@ export default function RealEstateMarketingPage() {
       behavior: "smooth"
     });
   };
+
   const handleReelsScroll = (direction) => {
     if (!reelsSliderRef.current) return;
     const container = reelsSliderRef.current;
@@ -287,7 +342,6 @@ export default function RealEstateMarketingPage() {
         />
       </Helmet>
 
-      
       <style>
         {`
           @keyframes marquee-scroll {
@@ -306,8 +360,6 @@ export default function RealEstateMarketingPage() {
       </style>
 
       <div style={itcStyle} className="w-full bg-[#FAFBFD] text-slate-900 select-none overflow-x-hidden">
-
-        
         <section
           className="relative w-full min-h-[580px] lg:min-h-[640px] flex items-center bg-cover bg-right lg:bg-center overflow-hidden"
           style={{
@@ -334,13 +386,13 @@ export default function RealEstateMarketingPage() {
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-2 bg-[#0A95DC] hover:bg-[#087ebb] text-white text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full shadow-lg shadow-blue-500/25 transition-all duration-200 active:scale-95"
+                <a
+                  href="#consultation-form"
+                  className="inline-flex items-center gap-2 bg-[#0A95DC] hover:bg-[#087ebb] text-white text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full shadow-lg shadow-blue-500/25 transition-all duration-200 active:scale-95 no-underline"
                 >
                   <span>Get a Free Consultation</span>
                   <ArrowRight size={15} />
-                </button>
+                </a>
 
                 <Link
                   to="https://wa.me/"
@@ -354,9 +406,8 @@ export default function RealEstateMarketingPage() {
               </div>
             </div>
           </div>
-        </section> 
+        </section>
 
-        
         <section className="w-full py-12 sm:py-16 bg-white border-b border-slate-100">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12">
             <div className="flex items-center justify-between mb-8">
@@ -387,7 +438,8 @@ export default function RealEstateMarketingPage() {
                   <ChevronRight size={20} />
                 </button>
               </div>
-            </div> 
+            </div>
+
             <div
               ref={topSliderRef}
               onScroll={checkTopScrollState}
@@ -429,10 +481,8 @@ export default function RealEstateMarketingPage() {
           </div>
         </section>
 
-        
         <section className="w-full py-16 sm:py-24 bg-[#F8FAFC]">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
             <div className="lg:col-span-5 text-left">
               <h2 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-[#003142] tracking-tight leading-tight mb-4">
                 Real Estate Marketing That Brings <span className="text-[#0A95DC]">Real Results.</span>
@@ -457,7 +507,6 @@ export default function RealEstateMarketingPage() {
             </div>
 
             <div className="lg:col-span-7 w-full">
-              
               <div className="flex flex-col items-center gap-6 lg:hidden w-full">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -531,7 +580,6 @@ export default function RealEstateMarketingPage() {
                 </div>
               </div>
 
-              
               <div className="hidden lg:flex relative w-full items-center justify-center min-h-[480px]">
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
@@ -631,11 +679,9 @@ export default function RealEstateMarketingPage() {
                 </motion.div>
               </div>
             </div>
-
           </div>
         </section>
 
-        
         <section className="w-full py-12 sm:py-16 bg-white border-t border-slate-100">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12">
             <div className="flex items-center justify-between mb-6">
@@ -691,7 +737,6 @@ export default function RealEstateMarketingPage() {
           </div>
         </section>
 
-        
         <section className="w-full py-16 sm:py-20 bg-white">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12 text-center">
             <h2 className="text-2xl sm:text-4xl font-bold text-[#003142] tracking-tight mb-2">
@@ -723,7 +768,6 @@ export default function RealEstateMarketingPage() {
           </div>
         </section>
 
-        
         <section className="w-full py-16 sm:py-20 bg-[#F8FAFC]">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
@@ -759,7 +803,6 @@ export default function RealEstateMarketingPage() {
               </div>
             </div>
 
-            
             <div
               ref={reelsSliderRef}
               onScroll={checkReelsScrollState}
@@ -800,7 +843,6 @@ export default function RealEstateMarketingPage() {
           </div>
         </section>
 
-        
         <section className="w-full py-16 sm:py-20 bg-white border-y border-slate-100 overflow-hidden relative">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12 text-center mb-10">
             <h2 className="text-2xl sm:text-4xl font-bold text-[#003142] tracking-tight mb-2">
@@ -853,11 +895,9 @@ export default function RealEstateMarketingPage() {
           </div>
         </section>
 
-        
-        <section className="w-full py-16 sm:py-20 bg-[#F0F7FD] relative overflow-hidden">
+        <section id="consultation-form" className="w-full py-16 sm:py-20 bg-[#F0F7FD] relative overflow-hidden">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12">
             <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-150 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-
               <div className="lg:col-span-5 text-left">
                 <h3 className="text-2xl sm:text-4xl font-bold text-[#003142] tracking-tight leading-snug mb-3">
                   Let's Take Your Project <br />
@@ -881,17 +921,21 @@ export default function RealEstateMarketingPage() {
                 <h4 className="text-base font-bold text-[#003142] mb-1">Tell us about your project</h4>
                 <p className="text-xs text-slate-400 mb-6">Get a free marketing consultation from our real estate experts.</p>
 
-                <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+                <form onSubmit={handleFormSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input
                       type="text"
                       placeholder="Your Name*"
                       required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full px-4 py-2.5 bg-white rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#0A95DC]"
                     />
                     <input
                       type="text"
                       placeholder="Project Type"
+                      value={formData.projectType}
+                      onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                       className="w-full px-4 py-2.5 bg-white rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#0A95DC]"
                     />
                   </div>
@@ -901,11 +945,15 @@ export default function RealEstateMarketingPage() {
                       type="email"
                       placeholder="Your Email*"
                       required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full px-4 py-2.5 bg-white rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#0A95DC]"
                     />
                     <input
                       type="text"
                       placeholder="Project Location"
+                      value={formData.projectLocation}
+                      onChange={(e) => setFormData({ ...formData, projectLocation: e.target.value })}
                       className="w-full px-4 py-2.5 bg-white rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#0A95DC]"
                     />
                   </div>
@@ -915,28 +963,35 @@ export default function RealEstateMarketingPage() {
                       type="tel"
                       placeholder="Phone Number*"
                       required
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className="w-full px-4 py-2.5 bg-white rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#0A95DC]"
                     />
                     <input
                       type="text"
                       placeholder="Tell us about your project..."
+                      value={formData.projectDetails}
+                      onChange={(e) => setFormData({ ...formData, projectDetails: e.target.value })}
                       className="w-full px-4 py-2.5 bg-white rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#0A95DC]"
                     />
                   </div>
 
+                  {submitError && (
+                    <p className="text-xs text-red-600 font-medium">{submitError}</p>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full sm:w-auto px-8 py-3 bg-[#0A95DC] hover:bg-[#087ebb] text-white text-xs font-semibold rounded-xl shadow-md transition-all active:scale-95"
+                    disabled={isSubmitting}
+                    className="w-full sm:w-auto px-8 py-3 bg-[#0A95DC] hover:bg-[#087ebb] text-white text-xs font-semibold rounded-xl shadow-md transition-all active:scale-95 disabled:opacity-60 cursor-pointer"
                   >
-                    Discuss My Project &rarr;
+                    {isSubmitting ? "Submitting..." : "Discuss My Project →"}
                   </button>
                 </form>
               </div>
-
             </div>
           </div>
         </section>
-
       </div>
     </>
   );

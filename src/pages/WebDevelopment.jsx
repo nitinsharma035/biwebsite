@@ -275,7 +275,7 @@ export default function ServiceDetail() {
 
     try {
       const response = await fetch(
-        "https://www.beingingenious.in/api/submit-quote.php",
+        "https://www.beingingenious.in/api/services-mail.php",
         {
           method: "POST",
           headers: {

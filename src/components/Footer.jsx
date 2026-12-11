@@ -135,7 +135,7 @@ export default function Footer() {
                 <div className="flex items-start gap-3">
                   <LuMapPin className="w-5 h-5 text-[#38bdf8] shrink-0 mt-0.5" />
                   <p className="capitalize tracking-wider">
-                    Office no. 815, platinum tower, badshahpur sohna rd, malibu town, sector 47, gurugram, haryana 122018
+                    Office no. 815, platinum tower, badshahpur sohna road, malibu town, sector 47, gurugram, haryana 122018
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
